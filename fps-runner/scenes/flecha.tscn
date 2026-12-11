@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bdvhklc81iytd"]
+
+[ext_resource type="PackedScene" uid="uid://b1rx3ddbebmt1" path="res://assets/armas/inimigos/Skeleton_Arrow.gltf" id="1_6mjtb"]
+[ext_resource type="Script" uid="uid://314uuolnejox" path="res://scripts/flecha.gd" id="1_26ync"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fbdut"]
+size = Vector3(0.074682616, 0.06342773, 0.7449951)
+
+[node name="flecha" type="Area3D" unique_id=620636184]
+script = ExtResource("1_26ync")
+
+[node name="Skeleton_Arrow2" parent="." unique_id=292182640 instance=ExtResource("1_6mjtb")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1696571394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0026245154, -0.003881842, -0.007873535)
+shape = SubResource("BoxShape3D_fbdut")

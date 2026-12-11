@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cdguxjrln0bcp" path="res://assets/inimigos/Skeleton_Rogue.glb" id="1_adsyq"]
 [ext_resource type="Script" uid="uid://ggo6e8agrwij" path="res://scripts/inimigo.gd" id="1_jc2kt"]
+[ext_resource type="PackedScene" uid="uid://bdvhklc81iytd" path="res://scenes/flecha.tscn" id="2_4v6kx"]
 [ext_resource type="PackedScene" uid="uid://dq16al48jcns3" path="res://assets/armas/inimigos/Skeleton_Crossbow.gltf" id="2_jc2kt"]
 [ext_resource type="AnimationLibrary" uid="uid://ssx7643fj3fe" path="res://assets/animacao/Rig_Medium_CombatRanged.glb" id="3_4v6kx"]
 [ext_resource type="AnimationLibrary" uid="uid://boxxmnrsosby3" path="res://assets/animacao/Rig_Medium_General.glb" id="4_rmr57"]
@@ -14,6 +15,8 @@ height = 2.2500978
 
 [node name="inimigo" type="CharacterBody3D" unique_id=1766493079 groups=["inimigos"]]
 script = ExtResource("1_jc2kt")
+distancia_ataque = 7.0
+cena_projetil = ExtResource("2_4v6kx")
 
 [node name="Skeleton_Rogue" parent="." unique_id=1818714637 instance=ExtResource("1_adsyq")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
