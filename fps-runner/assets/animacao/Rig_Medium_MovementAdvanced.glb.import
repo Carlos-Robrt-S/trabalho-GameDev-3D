@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="animation_library"
 importer_version=1
-type="PackedScene"
+type="AnimationLibrary"
 uid="uid://bdh6bbo4h8nfw"
-path="res://.godot/imported/Rig_Medium_MovementAdvanced.glb-38d1091fcda429f9e7e28cf9b6c78676.scn"
+path="res://.godot/imported/Rig_Medium_MovementAdvanced.glb-38d1091fcda429f9e7e28cf9b6c78676.res"
 
 [deps]
 
 source_file="res://assets/animacao/Rig_Medium_MovementAdvanced.glb"
-dest_files=["res://.godot/imported/Rig_Medium_MovementAdvanced.glb-38d1091fcda429f9e7e28cf9b6c78676.scn"]
+dest_files=["res://.godot/imported/Rig_Medium_MovementAdvanced.glb-38d1091fcda429f9e7e28cf9b6c78676.res"]
 
 [params]
 
