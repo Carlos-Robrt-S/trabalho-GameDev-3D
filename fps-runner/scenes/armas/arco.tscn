@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dkleg2nlmchfa"]
+
+[ext_resource type="Script" uid="uid://blhv62o4nlxxv" path="res://scripts/armas/arco.gd" id="1_oxp5x"]
+[ext_resource type="PackedScene" uid="uid://532rhdocnl4i" path="res://assets/armas/player/bow_withString.gltf" id="2_tr0xs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ktxv1"]
+size = Vector3(0.52267456, 0.16537923, 1.9847412)
+
+[node name="Arco" type="RigidBody3D" unique_id=2048060264 groups=["Weapons"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+script = ExtResource("1_oxp5x")
+
+[node name="bow_withString2" parent="." unique_id=1752469501 instance=ExtResource("2_tr0xs")]
+transform = Transform3D(1.0000001, -9.638675e-10, 1.2685364e-10, 0, 1, 0, 3.7252903e-09, 0, 1.0000001, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=752450858]
+transform = Transform3D(1.0000001, -9.638675e-10, 1.2685364e-10, 0, 1, 0, 3.7252903e-09, 0, 1.0000001, -0.13746645, -0.001644047, -0.0006713867)
+shape = SubResource("BoxShape3D_ktxv1")
+
+[editable path="bow_withString2"]

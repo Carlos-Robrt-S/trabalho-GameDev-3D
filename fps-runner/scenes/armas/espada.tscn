@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://canxvoh7btils"]
+
+[ext_resource type="Script" uid="uid://fxp60f2v66tx" path="res://scripts/armas/espada.gd" id="1_yb44r"]
+[ext_resource type="PackedScene" uid="uid://dho6nw2o8j2av" path="res://assets/armas/player/sword_1handed.gltf" id="2_prnec"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ktxv1"]
+size = Vector3(0.41552734, 1.6329956, 0.09887695)
+
+[node name="Espada" type="RigidBody3D" unique_id=1071635371]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_yb44r")
+
+[node name="sword_1handed2" parent="." unique_id=685258496 instance=ExtResource("2_prnec")]
+transform = Transform3D(1, 2.4566904e-09, -7.867255e-09, -2.9802322e-08, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1951744643]
+transform = Transform3D(1, 2.4566904e-09, -7.867255e-09, -2.9802322e-08, 1, 0, 0, 0, 1, -0.0021972496, 0.4924621, -0.018432617)
+shape = SubResource("BoxShape3D_ktxv1")
+
+[editable path="sword_1handed2"]

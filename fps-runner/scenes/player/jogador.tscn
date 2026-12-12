@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://eul0op3b3mnf"]
+
+[ext_resource type="Script" uid="uid://37kfnp52xlob" path="res://scripts/player/jogador.gd" id="1_a0c1m"]
+[ext_resource type="PackedScene" uid="uid://bi4l478wpuvkq" path="res://assets/player/Rogue_Hooded.glb" id="1_aiuum"]
+[ext_resource type="AnimationLibrary" uid="uid://boxxmnrsosby3" path="res://assets/animacao/Rig_Medium_General.glb" id="2_a0c1m"]
+[ext_resource type="AnimationLibrary" uid="uid://ssx7643fj3fe" path="res://assets/animacao/Rig_Medium_CombatRanged.glb" id="3_hpwf4"]
+[ext_resource type="AnimationLibrary" uid="uid://bs5vk5cybbjty" path="res://assets/animacao/Rig_Medium_MovementBasic.glb" id="3_qgxu5"]
+[ext_resource type="PackedScene" uid="uid://532rhdocnl4i" path="res://assets/armas/player/bow_withString.gltf" id="6_3ohcu"]
+[ext_resource type="PackedScene" uid="uid://dho6nw2o8j2av" path="res://assets/armas/player/sword_1handed.gltf" id="7_3ohcu"]
+[ext_resource type="PackedScene" uid="uid://bssfmaoy4a6lh" path="res://assets/armas/player/staff.gltf" id="8_g3n0l"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hpwf4"]
+animation = &"Rig_Medium_General/Idle_A"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a0c1m"]
+animation = &"Rig_Medium_MovementBasic/Running_B"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3ohcu"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qgxu5"]
+advance_mode = 2
+advance_expression = "idle == false"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a0c1m"]
+advance_mode = 2
+advance_expression = "idle == true"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ktxv1"]
+states/End/position = Vector2(819, 100)
+states/Idle/node = SubResource("AnimationNodeAnimation_hpwf4")
+states/Idle/position = Vector2(306, 100)
+states/Rig_Medium_MovementBasic_Running_B/node = SubResource("AnimationNodeAnimation_a0c1m")
+states/Rig_Medium_MovementBasic_Running_B/position = Vector2(556, 100)
+states/Start/position = Vector2(139, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_3ohcu"), "Idle", "Rig_Medium_MovementBasic_Running_B", SubResource("AnimationNodeStateMachineTransition_qgxu5"), "Rig_Medium_MovementBasic_Running_B", "Idle", SubResource("AnimationNodeStateMachineTransition_a0c1m")]
+graph_offset = Vector2(-100, 19)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ktxv1"]
+radius = 0.5263672
+height = 2.1313477
+
+[node name="Jogador" type="CharacterBody3D" unique_id=2086005447 groups=["Jogador"]]
+script = ExtResource("1_a0c1m")
+
+[node name="Rogue_Hooded" parent="." unique_id=517114332 instance=ExtResource("1_aiuum")]
+
+[node name="Skeleton3D" parent="Rogue_Hooded/Rig_Medium" parent_id_path=PackedInt32Array(517114332, 255896578) index="0" unique_id=1180871180]
+bones/1/position = Vector3(0, 0.39110574, 0)
+bones/1/rotation = Quaternion(0.0006254076, 0.04315774, 2.7019081e-05, 0.99906814)
+bones/1/scale = Vector3(0.99999994, 1, 0.99999994)
+bones/2/position = Vector3(0.17094508, 0.1135872, 1.5994095e-08)
+bones/2/rotation = Quaternion(0.99204135, 0.058063116, 0.070556864, 0.08662828)
+bones/2/scale = Vector3(0.9999999, 0.9999997, 1.0000008)
+bones/3/rotation = Quaternion(0.271172, 6.618598e-08, -1.8413569e-07, 0.962531)
+bones/3/scale = Vector3(1.0000004, 0.99999994, 1.0000001)
+bones/4/rotation = Quaternion(-0.5346855, -0.11413775, 0.0425703, 0.83622473)
+bones/4/scale = Vector3(1.0000004, 1.0000007, 0.9999993)
+bones/5/rotation = Quaternion(9.229623e-06, 0.9202507, -0.3913295, -2.026328e-06)
+bones/5/scale = Vector3(1.0000001, 0.9999975, 1.0000027)
+bones/6/position = Vector3(-0.17094508, 0.11358732, 1.557549e-08)
+bones/6/rotation = Quaternion(0.997105, -0.029644998, 0.03146373, 0.06255298)
+bones/6/scale = Vector3(0.9999999, 0.99999976, 1.0000008)
+bones/7/rotation = Quaternion(0.28215313, -6.342428e-08, 1.9686003e-07, 0.95936936)
+bones/7/scale = Vector3(0.99999994, 0.99999976, 0.99999994)
+bones/8/rotation = Quaternion(-0.5634948, 0.11445974, -0.009317488, 0.81809896)
+bones/8/scale = Vector3(0.99999976, 1.0000006, 0.9999992)
+bones/9/rotation = Quaternion(-8.934892e-05, 0.9202217, -0.3913977, 2.0290998e-05)
+bones/9/scale = Vector3(1.0000002, 0.9999979, 1.0000024)
+bones/10/rotation = Quaternion(0.0014503461, 1.5412629e-09, 0.00012553873, 0.9999989)
+bones/10/scale = Vector3(1.0000001, 1, 1.0000001)
+bones/11/rotation = Quaternion(0.003725923, 4.0331045e-09, 0.00032250755, 0.9999931)
+bones/11/scale = Vector3(1, 0.9999999, 1)
+bones/12/rotation = Quaternion(-0.0043797987, -0.031341452, -0.000241115, 0.9994992)
+bones/12/scale = Vector3(0.99999994, 1, 1)
+bones/13/position = Vector3(0.21200737, 0.13413215, 8.216504e-08)
+bones/13/rotation = Quaternion(-0.5342794, -0.11520232, -0.7707994, 0.32732618)
+bones/13/scale = Vector3(0.9999993, 0.99999905, 0.9999998)
+bones/14/rotation = Quaternion(1.02686135e-08, -5.6240765e-08, -0.360863, 0.9326189)
+bones/14/scale = Vector3(1.0000004, 0.9999998, 1)
+bones/15/rotation = Quaternion(1.514567e-08, -7.3584383e-09, 0.0266581, 0.99964464)
+bones/15/scale = Vector3(1.0000001, 1, 1)
+bones/16/rotation = Quaternion(-0.22191331, -0.3455537, 0.18397951, 0.8930278)
+bones/16/scale = Vector3(0.99999976, 1.0000001, 1.0000004)
+bones/17/position = Vector3(5.138494e-10, 0.096125126, -0.057500005)
+bones/17/rotation = Quaternion(0.0002866222, 0.00028662028, -0.706054, 0.7081579)
+bones/17/scale = Vector3(1, 1, 1)
+bones/18/position = Vector3(-0.21200736, 0.13413227, 8.62731e-08)
+bones/18/rotation = Quaternion(-0.56122667, 0.045278925, 0.7359204, 0.3760261)
+bones/18/scale = Vector3(0.9999992, 0.9999988, 0.9999998)
+bones/19/rotation = Quaternion(-8.228236e-10, 6.2382945e-08, 0.37805432, 0.9257835)
+bones/19/scale = Vector3(1.0000004, 0.99999976, 1.0000001)
+bones/20/rotation = Quaternion(2.249753e-10, 6.8246844e-09, -0.026658092, 0.99964464)
+bones/20/scale = Vector3(0.99999994, 0.99999994, 1)
+bones/21/rotation = Quaternion(-0.21221723, 0.38361543, -0.13932677, 0.88791394)
+bones/21/scale = Vector3(0.9999995, 0.99999994, 1.0000005)
+bones/22/position = Vector3(-1.5415026e-08, 0.096125185, -0.057500005)
+bones/22/rotation = Quaternion(0.00028661388, -0.00028662867, 0.706054, 0.7081579)
+bones/22/scale = Vector3(1, 1.0000001, 1.0000001)
+
+[node name="RogueHooded_Head" parent="Rogue_Hooded/Rig_Medium/Skeleton3D" index="4" unique_id=258826512]
+layers = 2
+
+[node name="RogueHooded_Mask" parent="Rogue_Hooded/Rig_Medium/Skeleton3D" index="7" unique_id=1385641703]
+layers = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Rogue_Hooded" unique_id=919256531]
+libraries/Rig_Medium_CombatRanged = ExtResource("3_hpwf4")
+libraries/Rig_Medium_General = ExtResource("2_a0c1m")
+libraries/Rig_Medium_MovementBasic = ExtResource("3_qgxu5")
+
+[node name="AnimationTree" type="AnimationTree" parent="Rogue_Hooded" unique_id=1867971821]
+tree_root = SubResource("AnimationNodeStateMachine_ktxv1")
+advance_expression_base_node = NodePath("../..")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=94747598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0652137, 0)
+shape = SubResource("CapsuleShape3D_ktxv1")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=421883745]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.649, 0.46)
+cull_mask = 1048573
+
+[node name="bow_withString2" parent="Camera3D" unique_id=1752469501 instance=ExtResource("6_3ohcu")]
+transform = Transform3D(-0.0076250755, -0.99997103, -1.4804865e-09, 0.017047955, -0.00012999716, 0.99985474, -0.99982554, 0.0076239663, 0.01704846, 0.5169454, -0.49434555, -0.7110423)
+visible = false
+
+[node name="staff2" parent="Camera3D" unique_id=96477351 instance=ExtResource("8_g3n0l")]
+transform = Transform3D(0.3902719, 0, -0.4557278, 0, 0.59999996, 0, 0.4557278, 0, 0.3902719, 0.51722854, -0.3827809, -0.59009206)
+visible = false
+
+[node name="sword_1handed2" parent="Camera3D" unique_id=685258496 instance=ExtResource("7_3ohcu")]
+transform = Transform3D(-0.1119224, 0, 0.74160194, 0, 0.75, 0, -0.74160194, 0, -0.1119224, 0.5132355, -0.4827068, -0.59415424)
+visible = false
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=61640438]
+target_position = Vector3(0, -0.94, 0)
+
+[editable path="Rogue_Hooded"]

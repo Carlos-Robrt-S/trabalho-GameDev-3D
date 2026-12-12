@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cnumfwwppiflo"]
+
+[sub_resource type="GDScript" id="GDScript_orbga"]
+script/source = "class_name Coletavel
+extends Area3D
+
+@export var coletavel: PackedScene
+
+var visual: Node3D = null
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	if visual:
+		visual.queue_free()
+		visual = null
+	
+	if not coletavel:
+		return
+		
+	visual = coletavel.instantiate()
+	add_child(visual)
+	$CollisionShape3D.reparent(visual)
+
+
+
+
+func _on_body_entered(body: Node3D) -> void:
+	if coletavel and body.has_method(\"equipar_arma\"):
+		print (\"Equipou\")
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ktxv1"]
+
+[node name="Coletavel" type="Area3D" unique_id=46725816]
+script = SubResource("GDScript_orbga")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1245409681]
+shape = SubResource("BoxShape3D_ktxv1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
