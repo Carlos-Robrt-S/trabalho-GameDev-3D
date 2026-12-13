@@ -5,6 +5,7 @@ signal jogador_abatido
 @export var speed: float = 8.0
 @export var jump_velocity: float = 6
 @export var sensiblidade_mouse: float = 0.003
+@export var velocidade_camera_livre: float = 8.0
 
 @onready var camera: Camera3D = $Camera3D
 @onready var hitbox_espada: Area3D = $Camera3D/sword_1handed2/hitbox_espada
@@ -77,11 +78,12 @@ func _physics_process(delta: float) -> void:
 			dropar_arma()
 			
 		move_and_slide()
-		var ultima_colisao := get_last_slide_collision()
-		if ultima_colisao:
-			var objeto := ultima_colisao.get_collider()
-			if objeto is CollisionObject3D and objeto.get_collision_layer_value(layer_projetil_inimigo):
-				morrer()
+		
+				
+
+	else:
+		camera.set_cull_mask_value(2, true)
+		camera_livre(delta)
 	
 
 func _input(event: InputEvent) -> void:
@@ -176,7 +178,7 @@ func desequipa_arma() -> void:
 	camera.get_child(tipo_arma_equipada).visible = false
 	tipo_arma_equipada = tipo_arma.NULL
 
-func reseta_cooldown():
+func reseta_cooldown() -> void:
 	if hitbox_espada.monitoring:
 		hitbox_espada.monitoring = false
 	em_cooldown = false
@@ -185,9 +187,26 @@ func reseta_cooldown():
 func _on_hitbox_espada_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Inimigos"):
 		print ("Acertou")
-		body.morrer()
+
+		
 
 func morrer():
 	MecanicaSlowTime.set_jogador_parado(false)
 	morto = true
 	jogador_abatido.emit()
+	
+func camera_livre(delta: float) -> void:
+	var input_dir := Input.get_vector("mover_esquerda", "mover_direita", "mover_frente", "mover_tras")
+	var input_height := Input.get_axis("abaixar", "pular")
+	var direction := (camera.global_transform.basis * Vector3(input_dir.x, input_height, input_dir.y)).normalized()
+	
+	camera.rotate_y(-mouse_x * sensiblidade_mouse)
+	pitch -= mouse_y * sensiblidade_mouse
+	camera.rotation.x = pitch
+	
+	mouse_x = 0
+	mouse_y = 0
+	
+	if direction: 
+		camera.global_position += direction * velocidade_camera_livre * delta
+	
