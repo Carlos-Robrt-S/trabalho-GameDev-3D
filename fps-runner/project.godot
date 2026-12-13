@@ -19,8 +19,8 @@ config/icon="res://icon.svg"
 
 Jogo="*uid://c48de067vq3bn"
 Musica="*res://scripts/autoload/musica.gd"
-Config="*res://scripts/autoload/config.gd"
 MecanicaSlowTime="*uid://cc05ykyf3y8vr"
+Config="*res://scripts/autoload/config.gd"
 
 [display]
 

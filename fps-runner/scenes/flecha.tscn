@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bdvhklc81iytd"]
+[gd_scene format=3 uid="uid://1a0f4pxt5lk4"]
 
 [ext_resource type="PackedScene" uid="uid://b1rx3ddbebmt1" path="res://assets/armas/inimigos/Skeleton_Arrow.gltf" id="1_6mjtb"]
 [ext_resource type="Script" uid="uid://314uuolnejox" path="res://scripts/flecha.gd" id="1_26ync"]

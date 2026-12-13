@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://deyewabg82xsk"]
+
+[ext_resource type="Script" uid="uid://d1lhtpl0vqot5" path="res://scripts/ui/transicao.gd" id="1_gij6h"]
+
+[node name="Transicao" type="CanvasLayer" unique_id=1082003029]
+process_mode = 3
+layer = 20
+script = ExtResource("1_gij6h")
+
+[node name="Preto" type="ColorRect" parent="." unique_id=1973718499]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="NomeSala" type="Label" parent="." unique_id=1653631665]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Titulo"
+text = "Sala 1"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://lul0br1ugjnb"]
+
+[ext_resource type="Script" uid="uid://db5pbkbalettk" path="res://scripts/fase.gd" id="1_uv2nb"]
+[ext_resource type="MeshLibrary" uid="uid://nd5ykt1h57jt" path="res://resources/cripta.meshlib" id="2_u627o"]
+[ext_resource type="ArrayMesh" uid="uid://d4mh5nbv8xxu" path="res://resources/malhas/wall_doorway_porta.res" id="3_px1cc"]
+[ext_resource type="PackedScene" uid="uid://qpmr4n736g6w" path="res://scenes/tocha.tscn" id="3_u627o"]
+[ext_resource type="PackedScene" uid="uid://eul0op3b3mnf" path="res://scenes/player/jogador.tscn" id="4_igbey"]
+[ext_resource type="PackedScene" uid="uid://dkleg2nlmchfa" path="res://scenes/armas/arco.tscn" id="5_f63de"]
+[ext_resource type="PackedScene" uid="uid://bx1cq8o8ljnc3" path="res://scenes/armas/cajado.tscn" id="6_l0nup"]
+[ext_resource type="PackedScene" uid="uid://canxvoh7btils" path="res://scenes/armas/espada.tscn" id="7_oafka"]
+[ext_resource type="PackedScene" uid="uid://des8mas31yn13" path="res://scenes/ui/hud.tscn" id="8_paqpm"]
+[ext_resource type="PackedScene" uid="uid://xokfd0wb6mf6" path="res://scenes/ui/tela_morte.tscn" id="9_tvgti"]
+[ext_resource type="PackedScene" uid="uid://bjeqea5e0kxe4" path="res://scenes/ui/menu_pausa.tscn" id="10_bhbno"]
+[ext_resource type="PackedScene" uid="uid://deyewabg82xsk" path="res://scenes/ui/transicao.tscn" id="11_0m366"]
+
+[sub_resource type="Environment" id="Environment_avkt0"]
+background_mode = 1
+background_color = Color(0.019607844, 0.023529412, 0.039215688, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.101960786, 0.1254902, 0.2509804, 1)
+ambient_light_energy = 0.2
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.16470589, 0.050980393, 0.039215688, 1)
+fog_density = 0.03
+fog_sky_affect = 0.0
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_ibtu5"]
+vertices = PackedVector3Array(2.6203003, 0.4, -23.1297, 2.3703003, 0.4, -23.6297, 1.6203003, 0.4, -23.6297, 1.3703003, 0.4, -23.1297, -1.6296997, 0.65, -22.6297, -2.3796997, 0.9, -22.6297, -2.6296997, 0.9, -22.1297, 4.6203003, 0.4, -22.3797, -0.6296997, 0.4, -19.1297, -0.6296997, 0.4, -17.1297, 4.1203003, 0.4, -16.8797, 4.6203003, 0.4, -23.1297, -1.6296997, 0.65, -23.1297, -2.3796997, 0.4, -19.6297, -4.8796997, 0.4, -17.1297, -4.3796997, 0.4, -16.8797, -3.3796997, 0.4, -17.1297, -3.6296997, 0.4, -18.6297, -4.6296997, 0.4, -18.6297, -11.1297, 0.4, -20.6297, -11.1297, 0.4, -19.1297, -9.1297, 0.4, -19.3797, -8.8797, 0.4, -20.6297, -6.6296997, 0.4, -19.3797, -5.3796997, 0.4, -19.3797, -3.3796997, 0.4, -22.1297, -3.3796997, 0.4, -23.1297, -8.3797, 0.65, -23.1297, -8.8797, 0.4, -18.1297, -7.3796997, 0.4, -18.1297, 8.6203, 0.4, -16.6297, 8.8703, 0.4, -17.1297, 8.6203, 0.4, -18.6297, 5.6203003, 0.9, -22.1297, 5.3453007, 0.4, -20.1547, 9.3703, 0.4, -19.3797, 10.3703, 0.4, -19.3797, 10.8703, 0.4, -22.8797, 6.3703003, 0.65, -23.1297, 9.3703, 0.4, -16.6297, 9.1203, 0.4, -16.1297, 11.3703, 0.4, -17.3797, 10.6203, 0.4, -16.6297, 12.8703, 0.4, -15.3797, 8.8703, 0.4, -13.6297, 12.6203, 0.4, -14.1297, 12.6203, 0.4, -21.1297, 12.8703, 0.4, -23.1297, 11.3703, 0.4, -18.6297, 14.8703, 0.4, -15.3797, 15.1203, 0.4, -20.8797, -4.8796997, 0.4, -16.3797, -5.3796997, 0.4, -16.6297, -6.6296997, 0.4, -16.6297, -9.1297, 0.4, -16.6297, -9.6297, 0.4, -11.6297, -9.6297, 0.65, -11.1297, -4.8796997, 0.4, -11.1297, -7.3796997, 0.4, -17.3797, -11.1297, 0.4, -16.8797, -11.1297, 0.4, -11.3797, 11.3703, 0.4, -2.1296997, 12.3703, 0.4, -2.1296997, 12.6203, 0.4, -3.1296997, 10.6203, 0.4, -3.3796997, 8.8703, 0.4, -3.6296997, 9.1203, 0.4, -3.1296997, 13.3703, 0.4, -3.6296997, 15.1203, 0.4, -3.3796997, 15.1203, 0.4, -11.8797, 14.8703, 0.4, -12.6297, 12.8703, 0.4, -12.6297, -2.8796997, 0.4, 3.1203003, -2.8796997, 0.9, 1.8703003, -3.3796997, 0.4, 1.8703003, -6.6296997, 0.4, -3.3796997, -5.1296997, 0.4, -3.1296997, -4.8796997, 0.4, -3.6296997, -10.3797, 0.9, -10.1297, -9.7547, 0.4, -9.0047, -3.3796997, 0.4, 0.8703003, -2.6296997, 0.4, 0.3703003, -4.6296997, 0.4, -1.6296997, -5.3796997, 0.4, -0.6296997, -6.6296997, 0.4, -0.6296997, -7.3796997, 0.4, -1.3796997, -8.8797, 0.4, 0.6203003, -8.3797, 0.4, 1.3703003, -8.6297, 0.4, 3.1203003, -7.3796997, 0.4, -2.6296997, -11.1297, 0.4, 0.6203003, -11.1297, 0.65, -10.1297, -4.3796997, 0.4, -3.1296997, 1.3703003, 0.4, 3.1203003, 1.6203003, 0.4, 3.6203003, 2.3703003, 0.4, 3.6203003, 2.6203003, 0.4, 3.1203003, 4.6203003, 0.4, 1.8703003, 5.1203003, 0.4, 3.1203003, 5.1203003, 0.9, 1.8703003, 0.6203003, 0.4, -0.8796997, -1.6296997, 0.4, 0.3703003, -1.6296997, 0.65, 1.3703003, 3.1203003, 0.4, -0.6296997, 0.6203003, 0.4, -3.1296997, 4.6203003, 0.4, 0.8703003, 8.6203, 0.4, -2.6296997, 7.6203003, 0.4, -2.8796997, 14.8703, 0.4, 3.1203003, 12.8703, 0.4, -0.6296997, 10.6203, 0.4, -0.6296997, 6.3703003, 0.65, 1.3703003, 11.3703, 0.4, -1.3796997, 8.6203, 0.4, -1.3796997, 5.1203003, 0.4, 0.3703003, 9.3703, 0.4, -0.6296997, 6.3703003, 0.4, 0.3703003, 3.3703003, 0.4, -3.1296997, 15.1203, 0.4, -0.6296997)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(6, 5, 4), PackedInt32Array(0, 7, 3), PackedInt32Array(3, 7, 8), PackedInt32Array(8, 7, 9), PackedInt32Array(9, 7, 10), PackedInt32Array(0, 11, 7), PackedInt32Array(4, 12, 3), PackedInt32Array(6, 4, 13), PackedInt32Array(13, 4, 8), PackedInt32Array(8, 4, 3), PackedInt32Array(15, 14, 16), PackedInt32Array(16, 14, 18), PackedInt32Array(16, 18, 17), PackedInt32Array(20, 19, 21), PackedInt32Array(21, 19, 22), PackedInt32Array(23, 22, 24), PackedInt32Array(24, 22, 27), PackedInt32Array(24, 27, 25), PackedInt32Array(25, 27, 26), PackedInt32Array(18, 24, 17), PackedInt32Array(17, 24, 13), PackedInt32Array(13, 24, 25), PackedInt32Array(13, 25, 6), PackedInt32Array(28, 21, 29), PackedInt32Array(29, 21, 23), PackedInt32Array(23, 21, 22), PackedInt32Array(7, 34, 10), PackedInt32Array(10, 32, 30), PackedInt32Array(30, 32, 31), PackedInt32Array(32, 34, 33), PackedInt32Array(33, 34, 7), PackedInt32Array(34, 32, 10), PackedInt32Array(37, 36, 35), PackedInt32Array(35, 32, 37), PackedInt32Array(37, 32, 38), PackedInt32Array(38, 32, 33), PackedInt32Array(40, 30, 39), PackedInt32Array(39, 30, 31), PackedInt32Array(41, 43, 42), PackedInt32Array(39, 42, 40), PackedInt32Array(40, 42, 44), PackedInt32Array(44, 42, 43), PackedInt32Array(44, 43, 45), PackedInt32Array(47, 46, 37), PackedInt32Array(37, 46, 36), PackedInt32Array(36, 46, 48), PackedInt32Array(41, 48, 43), PackedInt32Array(43, 48, 49), PackedInt32Array(49, 48, 46), PackedInt32Array(49, 46, 50), PackedInt32Array(52, 14, 51), PackedInt32Array(51, 14, 15), PackedInt32Array(53, 51, 54), PackedInt32Array(54, 51, 55), PackedInt32Array(55, 51, 56), PackedInt32Array(56, 51, 57), PackedInt32Array(28, 29, 58), PackedInt32Array(53, 52, 51), PackedInt32Array(28, 58, 54), PackedInt32Array(54, 58, 53), PackedInt32Array(55, 60, 54), PackedInt32Array(54, 60, 59), PackedInt32Array(62, 61, 63), PackedInt32Array(63, 61, 64), PackedInt32Array(64, 66, 65), PackedInt32Array(69, 68, 67), PackedInt32Array(71, 70, 69), PackedInt32Array(67, 63, 64), PackedInt32Array(44, 45, 71), PackedInt32Array(64, 65, 67), PackedInt32Array(67, 65, 69), PackedInt32Array(69, 65, 71), PackedInt32Array(71, 65, 44), PackedInt32Array(74, 73, 72), PackedInt32Array(76, 75, 77), PackedInt32Array(77, 75, 79), PackedInt32Array(77, 79, 78), PackedInt32Array(77, 78, 56), PackedInt32Array(77, 56, 57), PackedInt32Array(80, 83, 81), PackedInt32Array(81, 83, 82), PackedInt32Array(87, 86, 84), PackedInt32Array(84, 86, 85), PackedInt32Array(83, 80, 74), PackedInt32Array(84, 83, 87), PackedInt32Array(87, 83, 88), PackedInt32Array(88, 83, 74), PackedInt32Array(88, 74, 72), PackedInt32Array(85, 86, 89), PackedInt32Array(89, 86, 90), PackedInt32Array(78, 79, 91), PackedInt32Array(91, 79, 75), PackedInt32Array(91, 75, 89), PackedInt32Array(91, 89, 90), PackedInt32Array(77, 92, 76), PackedInt32Array(76, 92, 82), PackedInt32Array(94, 93, 95), PackedInt32Array(95, 93, 96), PackedInt32Array(97, 96, 93), PackedInt32Array(99, 98, 97), PackedInt32Array(97, 98, 96), PackedInt32Array(101, 100, 102), PackedInt32Array(102, 100, 93), PackedInt32Array(93, 100, 103), PackedInt32Array(93, 103, 97), PackedInt32Array(73, 102, 72), PackedInt32Array(72, 102, 93), PackedInt32Array(101, 81, 100), PackedInt32Array(100, 81, 104), PackedInt32Array(104, 81, 82), PackedInt32Array(104, 82, 92), PackedInt32Array(103, 105, 97), PackedInt32Array(66, 106, 65), PackedInt32Array(65, 106, 107), PackedInt32Array(109, 108, 110), PackedInt32Array(110, 108, 111), PackedInt32Array(111, 108, 98), PackedInt32Array(112, 61, 62), PackedInt32Array(62, 109, 112), PackedInt32Array(112, 109, 110), PackedInt32Array(107, 106, 113), PackedInt32Array(98, 99, 111), PackedInt32Array(114, 105, 103), PackedInt32Array(116, 115, 111), PackedInt32Array(111, 115, 110), PackedInt32Array(114, 103, 116), PackedInt32Array(116, 103, 117), PackedInt32Array(116, 117, 107), PackedInt32Array(116, 107, 113), PackedInt32Array(109, 118, 108), PackedInt32Array(115, 116, 113)]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 4294901761
+agent_height = 1.8
+region_min_size = 10.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_52qf1"]
+size = Vector3(3, 3, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mjs1w"]
+size = Vector3(2, 2.75, 0.77)
+
+[node name="fase2" type="Node3D" unique_id=330050417]
+process_mode = 1
+script = ExtResource("1_uv2nb")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1570352088]
+environment = SubResource("Environment_avkt0")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=325571076]
+navigation_mesh = SubResource("NavigationMesh_ibtu5")
+
+[node name="GridMapPiso" type="GridMap" parent="NavigationRegion3D" unique_id=1014359573]
+mesh_library = ExtResource("2_u627o")
+cell_size = Vector3(4, 4, 4)
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(65533, 65530, 655364, 65533, 65531, 655364, 65533, 65532, 655364, 65533, 65534, 655364, 65533, 65535, 655364, 65533, 0, 655364, 65534, 0, 655364, 0, 0, 655364, 2, 0, 655364, 3, 0, 655364, 3, 65535, 655364, 2, 65535, 655364, 2, 65534, 655364, 3, 65534, 655364, 3, 65533, 655364, 2, 65533, 655364, 2, 65532, 655364, 3, 65532, 655364, 3, 65531, 655364, 2, 65531, 655364, 2, 65530, 655364, 3, 65530, 655364, 65534, 65530, 655364, 65534, 65531, 655364, 65534, 65532, 655364, 65534, 65533, 655364, 65534, 65534, 655364, 65534, 65535, 655364, 65535, 65535, 655364, 1, 65535, 655364, 0, 65531, 655364, 65535, 65531, 655364, 1, 65531, 655364, 0, 65530, 655364, 1, 65530, 655365, 65535, 65530, 655365, 65533, 65533, 655365, 65535, 0, 655365, 1, 0, 655365, 0, 65535, 655364)
+}
+
+[node name="GridMapParedesX" type="GridMap" parent="NavigationRegion3D" unique_id=1287929768]
+mesh_library = ExtResource("2_u627o")
+cell_size = Vector3(4, 4, 4)
+cell_center_y = false
+cell_center_z = false
+data = {
+"cells": PackedInt32Array(2, 65530, 655374, 65534, 1, 655374, 65534, 65530, 655371, 65535, 65530, 655371, 3, 65530, 655371, 1, 65530, 655371, 1, 1, 655371, 2, 1, 655371, 3, 1, 655374, 65535, 1, 655371, 65533, 1, 655371, 65533, 65530, 655374, 65535, 65532, 655374, 1, 65535, 655374, 65535, 65535, 655371, 1, 65532, 655371, 0, 65532, 655371, 0, 65535, 655371, 0, 65530, 655375, 0, 1, 655375)
+}
+
+[node name="GridMapParedesZ" type="GridMap" parent="NavigationRegion3D" unique_id=1401344520]
+mesh_library = ExtResource("2_u627o")
+cell_size = Vector3(4, 4, 4)
+cell_center_x = false
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(65533, 65530, 1048587, 65533, 65531, 1048587, 65533, 65532, 1048587, 65533, 65535, 1048587, 65533, 0, 1048587, 65533, 65533, 1048587, 65533, 65534, 1048590, 4, 65532, 1048590, 4, 0, 1441803, 4, 65535, 1441803, 4, 65534, 1441803, 4, 65533, 1441803, 4, 65531, 1441803, 4, 65530, 1441803, 65535, 65532, 1441803, 65535, 65533, 1441803, 2, 65533, 1441803, 65535, 65534, 1441806, 2, 65534, 1441803, 2, 65532, 1441806)
+}
+
+[node name="Props" type="GridMap" parent="NavigationRegion3D" unique_id=1301166953]
+mesh_library = ExtResource("2_u627o")
+cell_size = Vector3(4, 4, 4)
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(65533, 0, 655360, 3, 65535, 655360, 65535, 65531, 655360, 3, 65530, 655362, 65533, 65531, 1048578, 3, 65532, 1048577, 65533, 65530, 1048577, 65534, 65535, 1048583, 65534, 65531, 1048583, 2, 65531, 1048583, 2, 65535, 1048583, 0, 65535, 1048577)
+}
+
+[node name="Luzes" type="Node3D" parent="." unique_id=852811404]
+
+[node name="Tocha" parent="Luzes" unique_id=1637476638 instance=ExtResource("3_u627o")]
+transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, 9.649252, 2.51617, -17.568487)
+
+[node name="OmniLight3D" parent="Luzes/Tocha" index="1" unique_id=401134608]
+light_color = Color(0.8509804, 0.25490198, 0.16862746, 1)
+
+[node name="Tocha2" parent="Luzes" unique_id=141109979 instance=ExtResource("3_u627o")]
+transform = Transform3D(-0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071067, 9.613559, 2.51617, -2.4185083)
+
+[node name="OmniLight3D" parent="Luzes/Tocha2" index="1" unique_id=401134608]
+light_color = Color(0.8509804, 0.25490198, 0.16862746, 1)
+
+[node name="Tocha3" parent="Luzes" unique_id=1084435020 instance=ExtResource("3_u627o")]
+transform = Transform3D(-0.70710677, 0, 0.70710665, 0, 1, 0, -0.70710665, 0, -0.70710677, -5.611979, 2.51617, -2.3969336)
+
+[node name="OmniLight3D" parent="Luzes/Tocha3" index="1" unique_id=401134608]
+light_color = Color(0.8509804, 0.25490198, 0.16862746, 1)
+
+[node name="Tocha4" parent="Luzes" unique_id=1619432394 instance=ExtResource("3_u627o")]
+transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, -5.606266, 2.51617, -17.616869)
+
+[node name="OmniLight3D" parent="Luzes/Tocha4" index="1" unique_id=401134608]
+light_color = Color(0.8509804, 0.25490198, 0.16862746, 1)
+
+[node name="PontoInicio" type="Marker3D" parent="." unique_id=1184987543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.073, 2)
+
+[node name="Inimigos" type="Node3D" parent="." unique_id=839499323]
+
+[node name="Saida" type="Area3D" parent="." unique_id=1228920538]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, -23.791)
+collision_layer = 64
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Saida" unique_id=1360884562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5107756, 1.4450488, 0)
+shape = SubResource("BoxShape3D_52qf1")
+
+[node name="Porta" type="AnimatableBody3D" parent="Saida" unique_id=1498871895]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Saida/Porta" unique_id=613186962]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.077243805, 0, 0.8259659)
+mesh = ExtResource("3_px1cc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Saida/Porta" unique_id=1012109725]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.4533997, 0)
+shape = SubResource("BoxShape3D_mjs1w")
+
+[node name="SomPorta" type="AudioStreamPlayer3D" parent="Saida" unique_id=966514091]
+
+[node name="Jogador" parent="." unique_id=2086005447 instance=ExtResource("4_igbey")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0.44, 2)
+
+[node name="Arco" parent="." unique_id=147277658 instance=ExtResource("5_f63de")]
+transform = Transform3D(0.9981844, 0.019875586, -0.056858815, -0.017012626, 0.9985843, 0.050400995, 0.057780072, -0.049342167, 0.9971094, 2.1711757, 3.1343665, -1.9301007)
+
+[node name="Cajado" parent="." unique_id=269803501 instance=ExtResource("6_l0nup")]
+transform = Transform3D(-3.7507206e-08, 2.2447603e-08, 1, 0.5135413, 0.8580649, 0, -0.8580649, 0.5135413, -4.371139e-08, -9.980902, 1.5004005, -18.380661)
+
+[node name="Espada" parent="." unique_id=1071635371 instance=ExtResource("7_oafka")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 13.857079, 2.514913, -13.427976)
+
+[node name="HUD" parent="." unique_id=1650749281 instance=ExtResource("8_paqpm")]
+
+[node name="TelaMorte" parent="." unique_id=712871409 instance=ExtResource("9_tvgti")]
+
+[node name="MenuPausa" parent="." unique_id=691390626 instance=ExtResource("10_bhbno")]
+
+[node name="Transicao" parent="." unique_id=1082003029 instance=ExtResource("11_0m366")]
+
+[node name="Entrada" type="AnimatableBody3D" parent="." unique_id=1252708194]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, 4.008)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entrada" unique_id=761353770]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.14976978, 0, 0.82596564)
+mesh = ExtResource("3_px1cc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entrada" unique_id=2117486503]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.4533997, 0)
+shape = SubResource("BoxShape3D_mjs1w")
+
+[editable path="Luzes/Tocha"]
+[editable path="Luzes/Tocha2"]
+[editable path="Luzes/Tocha3"]
+[editable path="Luzes/Tocha4"]

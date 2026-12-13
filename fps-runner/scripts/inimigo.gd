@@ -135,7 +135,7 @@ func tocar_animacao(nome: String) -> void:
 		anim_player.play(nome, 0.2) # 0.2s de transição suave entre animações
 
 
-# função p o tiro do Carlos chamar quando acertar o inimigo
+# função p chamar quando acertar o inimigo
 func morrer() -> void:
 	if quebra_inimigo != null:
 		for i in range(quantidade_pedacos):

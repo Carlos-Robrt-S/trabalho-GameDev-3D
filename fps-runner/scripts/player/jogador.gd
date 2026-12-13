@@ -187,8 +187,10 @@ func reseta_cooldown() -> void:
 func _on_hitbox_espada_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Inimigos"):
 		print ("Acertou")
+
 		
-func morrer() -> void:
+
+func morrer():
 	MecanicaSlowTime.set_jogador_parado(false)
 	morto = true
 	jogador_abatido.emit()
