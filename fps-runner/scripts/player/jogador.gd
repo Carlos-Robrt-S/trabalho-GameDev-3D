@@ -185,8 +185,9 @@ func reseta_cooldown() -> void:
 
 
 func _on_hitbox_espada_body_entered(body: Node3D) -> void:
-	if body.is_in_group("Inimigos"):
+	if body.is_in_group("Inimigos") and body.has_method("morrer"):
 		print ("Acertou")
+		body.morrer()
 
 		
 
