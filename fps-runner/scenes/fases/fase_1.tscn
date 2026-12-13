@@ -2,8 +2,9 @@
 
 [ext_resource type="MeshLibrary" uid="uid://nd5ykt1h57jt" path="res://resources/cripta.meshlib" id="1_6c1n4"]
 [ext_resource type="Script" uid="uid://db5pbkbalettk" path="res://scripts/fase.gd" id="1_ibtu5"]
-[ext_resource type="ArrayMesh" uid="uid://dsg07s871r3q1" path="res://resources/malhas/wall_doorway_porta.res" id="2_idxku"]
+[ext_resource type="ArrayMesh" uid="uid://d4mh5nbv8xxu" path="res://resources/malhas/wall_doorway_porta.res" id="2_idxku"]
 [ext_resource type="PackedScene" uid="uid://hlgjjcivg5u" path="res://scenes/test/player_test.tscn" id="3_idxku"]
+[ext_resource type="PackedScene" uid="uid://d0pikcbde6ykb" path="res://scenes/inimigo.tscn" id="5_orr5c"]
 
 [sub_resource type="Environment" id="Environment_avkt0"]
 background_mode = 1
@@ -80,25 +81,25 @@ data = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.875144, 2.375533, 2.5223606)
 light_color = Color(1, 0.5411765, 0.23921569, 1)
 shadow_enabled = true
-omni_range = 8.0
+omni_range = 177.769
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="Luzes" unique_id=1580873916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.568198, 2.375533, 2.5223606)
 light_color = Color(1, 0.5411765, 0.23921569, 1)
 shadow_enabled = true
-omni_range = 8.0
+omni_range = 471.136
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="Luzes" unique_id=415157509]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.568198, 2.375533, -15.262715)
 light_color = Color(1, 0.5411765, 0.23921569, 1)
 shadow_enabled = true
-omni_range = 8.0
+omni_range = 357.055
 
 [node name="OmniLight3D4" type="OmniLight3D" parent="Luzes" unique_id=784636348]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9887896, 2.375533, -15.262715)
 light_color = Color(1, 0.5411765, 0.23921569, 1)
 shadow_enabled = true
-omni_range = 8.0
+omni_range = 164.279
 
 [node name="PontoInicio" type="Marker3D" parent="." unique_id=1184987543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.07307649, -6)
@@ -128,3 +129,6 @@ shape = SubResource("BoxShape3D_mjs1w")
 
 [node name="PlayerTest" parent="." unique_id=900723578 instance=ExtResource("3_idxku")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.073, -6)
+
+[node name="inimigo" parent="." unique_id=1766493079 instance=ExtResource("5_orr5c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.176606, 3.1936278, -5.616768)
