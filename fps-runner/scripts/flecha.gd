@@ -1,6 +1,6 @@
 extends Area3D
 
-@export var velocidade: float = 18.0
+@export var velocidade: float = 14.0
 @export var tempo_vida: float = 4.0
 
 func _ready() -> void:
