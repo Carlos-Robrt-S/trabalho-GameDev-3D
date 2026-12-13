@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bx1cq8o8ljnc3"]
+
+[ext_resource type="Script" uid="uid://csf5ei4r5jyut" path="res://scripts/armas/cajado.gd" id="1_d5f86"]
+[ext_resource type="PackedScene" uid="uid://bssfmaoy4a6lh" path="res://assets/armas/player/staff.gltf" id="2_yoyi5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ktxv1"]
+size = Vector3(0.25995255, 2.0827942, 0.2915039)
+
+[node name="Cajado" type="RigidBody3D" unique_id=269803501 groups=["Weapons"]]
+collision_mask = 3
+script = ExtResource("1_d5f86")
+
+[node name="staff2" parent="." unique_id=96477351 instance=ExtResource("2_yoyi5")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=885117000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00964928, 0.19212338, 0.0026855469)
+shape = SubResource("BoxShape3D_ktxv1")
+
+[editable path="staff2"]

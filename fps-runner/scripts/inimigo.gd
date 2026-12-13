@@ -11,7 +11,8 @@ var estado_atual: Estado = Estado.PARADO
 @export var velocidade: float = 3.5
 @export var distancia_deteccao: float = 20.0
 @export var distancia_ataque: float = 10.0
-@export var cena_projetil: PackedScene # Arraste a cena da flecha/tiro aqui no Inspetor depois
+@export var cena_projetil: PackedScene 
+@export var atraso_disparo: float = 0.25
 
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
@@ -26,7 +27,7 @@ func _ready() -> void:
 	timer_tiro.timeout.connect(_ao_timer_tiro_timeout)
 	
 	# procura o jogador na cena
-	jogador = get_tree().get_first_node_in_group("player")
+	jogador = get_tree().get_first_node_in_group("jogador")
 	tocar_animacao("Rig_Medium_General/Idle_A")
 
 func _physics_process(delta: float) -> void:
@@ -36,7 +37,7 @@ func _physics_process(delta: float) -> void:
 
 	# se ainda não achou o jogador -> tenta dnv
 	if not is_instance_valid(jogador):
-		jogador = get_tree().get_first_node_in_group("player")
+		jogador = get_tree().get_first_node_in_group("jogador")
 		move_and_slide()
 		return
 
@@ -103,13 +104,18 @@ func olhar_para(alvo: Vector3) -> void:
 	if global_position.distance_to(alvo_plano) > 0.01:
 		look_at(alvo_plano, Vector3.UP)
 
+
 func _ao_timer_tiro_timeout() -> void:
 	if estado_atual != Estado.ATIRANDO or not is_instance_valid(jogador):
 		return
 
-	# animação de disparo e volta para a mira assim que terminar
 	tocar_animacao("Rig_Medium_CombatRanged/Ranged_1H_Shoot")
-	disparar_projetil()
+	
+	await get_tree().create_timer(atraso_disparo, false).timeout
+	
+	# Confere se o inimigo ainda está vivo e atirando antes de soltar a flecha
+	if is_instance_valid(self) and estado_atual == Estado.ATIRANDO and is_instance_valid(jogador):
+		disparar_projetil()
 
 func disparar_projetil() -> void:
 	if cena_projetil == null:

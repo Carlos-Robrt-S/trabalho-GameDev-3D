@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://dtdxjmtg0qpqv"]
+
+[ext_resource type="Script" uid="uid://b7cg87altov2b" path="res://scripts/armas/fireball.gd" id="1_fk1hw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j0lbp"]
+transparency = 1
+albedo_color = Color(0.44291076, 0.44291076, 0.44291073, 1)
+emission_enabled = true
+emission = Color(0.99607843, 0.34117648, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ktxv1"]
+material = SubResource("StandardMaterial3D_j0lbp")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ktxv1"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ktxv1"]
+emission_shape = 1
+emission_sphere_radius = 0.06
+gravity = Vector3(0, 9.8, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iurv8"]
+albedo_color = Color(0.44291073, 0.4429108, 0.4429106, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_uvnww"]
+material = SubResource("StandardMaterial3D_iurv8")
+radius = 0.015
+height = 0.03
+
+[sub_resource type="Animation" id="Animation_0tbsw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.1, 0.1, 0.1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape3D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.1, 0.1, 0.1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance3D:mesh:material:albedo_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.44291076, 0.44291076, 0.44291073, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GPUParticles3D:process_material:emission_sphere_radius")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.06]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("GPUParticles3D:amount")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [10]
+}
+
+[sub_resource type="Animation" id="Animation_fk1hw"]
+resource_name = "explosao"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 0.1, 0.1), Vector3(0.01, 0.01, 0.01), Vector3(0.1, 0.1, 0.1), Vector3(3, 3, 3)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape3D:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, 0.1, 0.1), Vector3(0.1, 0.1, 0.1), Vector3(3, 3, 3)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance3D:mesh:material:albedo_color")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.44291076, 0.44291076, 0.44291073, 1), Color(0.44291076, 0.44291076, 0.44291073, 1), Color(0.44313726, 0.44313726, 0.44313726, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GPUParticles3D:process_material:emission_sphere_radius")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.06, 0.06, 0.5]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("GPUParticles3D:amount")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [10, 30]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kguku"]
+_data = {
+&"RESET": SubResource("Animation_0tbsw"),
+&"explosao": SubResource("Animation_fk1hw")
+}
+
+[node name="Fireball" type="RigidBody3D" unique_id=1203571954 groups=["Projeteis"]]
+collision_layer = 8
+collision_mask = 5
+gravity_scale = 0.0
+script = ExtResource("1_fk1hw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=491639752]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("SphereMesh_ktxv1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1130717210]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+shape = SubResource("SphereShape3D_ktxv1")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1360186696]
+amount = 10
+process_material = SubResource("ParticleProcessMaterial_ktxv1")
+draw_pass_1 = SubResource("SphereMesh_uvnww")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=127780790]
+libraries/ = SubResource("AnimationLibrary_kguku")
+
+[node name="Timer" type="Timer" parent="." unique_id=1178464599]
+wait_time = 1.1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

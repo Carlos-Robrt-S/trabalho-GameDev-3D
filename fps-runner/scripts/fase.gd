@@ -5,6 +5,7 @@ extends Node3D
 @onready var som_porta: AudioStreamPlayer3D = $Saida/SomPorta
 
 func _ready() -> void:
+	
 	saida.monitoring = false
 	saida.body_entered.connect(_on_saida_body_entered)
 	Jogo.fase_concluida.connect(_abrir_saida)
