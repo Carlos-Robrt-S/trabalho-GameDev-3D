@@ -9,7 +9,9 @@ Jogo 3D em primeira pessoa feito na Godot 4.7 para o Trabalho 3 de DCC148. Um av
 - **Espaço**: pular
 - Encoste numa arma no chão para pegá-la
 - **R**: tentar de novo depois de morrer
-- **Esc**: voltar ao menu
+- **Q**: largar a arma
+- **Esc**: pausar (continuar, reiniciar sala, configurações, menu)
+- Depois de morrer: **WASD / Espaço / Ctrl** movem a câmera livre, **R** tenta de novo e **Esc** volta ao menu
 
 Elimine todos os esqueletos da sala para a porta abrir e siga para a próxima. Limpe as 3 salas para vencer.
 

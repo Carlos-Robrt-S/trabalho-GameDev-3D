@@ -10,8 +10,10 @@ func _ready() -> void:
 
 func _mostrar() -> void:
 	show()
-	#Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	#get_tree().paused = true
+	# O jogo não pausa mais: depois de morrer a câmera fica livre (Carlos).
+	# Com o mouse preso na câmera não dá para clicar, então ficam só os atalhos.
+	$Caixa/Tentar.hide()
+	$Caixa/Menu.hide()
 	if som.stream:
 		som.play()
 
