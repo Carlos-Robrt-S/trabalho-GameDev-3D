@@ -27,3 +27,6 @@ func set_jogador_parado(idle: bool) -> void:
 func modificar_escala_engine(escala: float) -> void:
 	escala_atual = escala
 	Engine.time_scale = escala_atual
+
+func get_escala_atual() -> float:
+	return escala_atual

@@ -35,6 +35,10 @@ Projeteis=""
 Inimigos=""
 "Afetado por tempo"=""
 
+[gui]
+
+theme/custom="res://resources/tema_cripta.tres"
+
 [input]
 
 mover_frente={
@@ -102,7 +106,3 @@ dropar={
 
 rendering_device/driver.windows="d3d12"
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)
-
-[gui]
-
-theme/custom="res://resources/tema_cripta.tres"
