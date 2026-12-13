@@ -83,6 +83,8 @@ func _physics_process(delta: float) -> void:
 
 	else:
 		camera.set_cull_mask_value(2, true)
+		for child in camera.get_children():
+			child.visible = false
 		camera_livre(delta)
 	
 

@@ -7,7 +7,7 @@ var durabilidade = INT8_MAX
 
 func _ready() -> void:
 	contact_monitor = true
-	max_contacts_reported = 50
+	max_contacts_reported = 100
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
 

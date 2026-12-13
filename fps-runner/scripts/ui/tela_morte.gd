@@ -10,8 +10,8 @@ func _ready() -> void:
 
 func _mostrar() -> void:
 	show()
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	get_tree().paused = true
+	#Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	#get_tree().paused = true
 	if som.stream:
 		som.play()
 
