@@ -6,7 +6,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_fbdut"]
 size = Vector3(0.074682616, 0.06342773, 0.7449951)
 
-[node name="flecha" type="Area3D" unique_id=620636184]
+[node name="flecha" type="Area3D" unique_id=620636184 groups=["Projeteis"]]
 collision_layer = 16
 collision_mask = 3
 script = ExtResource("1_26ync")

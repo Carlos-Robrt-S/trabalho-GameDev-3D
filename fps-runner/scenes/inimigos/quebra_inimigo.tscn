@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cay3tj5xo87dc"]
+
+[ext_resource type="Script" uid="uid://d36hwi5gnccv4" path="res://scripts/quebra_inimigo.gd" id="1_cbg2r"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_8lruo"]
+size = Vector3(0.22, 0.22, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rpkw3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8lruo"]
+size = Vector3(0.22, 0.22, 0.22)
+
+[node name="quebra_inimigo" type="RigidBody3D" unique_id=1010630981]
+collision_layer = 2
+script = ExtResource("1_cbg2r")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=395490977]
+mesh = SubResource("BoxMesh_8lruo")
+surface_material_override/0 = SubResource("StandardMaterial3D_rpkw3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1205860893]
+shape = SubResource("BoxShape3D_8lruo")

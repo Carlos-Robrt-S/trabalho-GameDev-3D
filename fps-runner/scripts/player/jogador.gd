@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+signal jogador_abatido
 
 @export var speed: float = 8.0
 @export var jump_velocity: float = 6
@@ -10,6 +11,8 @@ extends CharacterBody3D
 
 var cooldown_ataque: Timer
 
+var layer_projetil_inimigo: int = 5
+
 var pitch: float = 0
 var mouse_x: float = 0
 var mouse_y: float = 0
@@ -17,6 +20,7 @@ var mouse_y: float = 0
 var idle: bool = true
 var armado: bool = false
 var em_cooldown: bool = false
+var morto: bool = false
 
 var arma_equipada: Arma = null
 enum tipo_arma {ARCO = 0, CAJADO = 1, ESPADA = 2, NULL = -1}
@@ -31,48 +35,54 @@ func _init() -> void:
 	cooldown_ataque.timeout.connect(reseta_cooldown)
 
 func _physics_process(delta: float) -> void:
-	MecanicaSlowTime.set_jogador_parado(idle)
-	
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+	if not morto:
+		MecanicaSlowTime.set_jogador_parado(idle)
 		
-	# Handle jump.
-	if Input.is_action_just_pressed("pular") and is_on_floor():
-		velocity.y = jump_velocity
+		# Add the gravity.
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+			
+		# Handle jump.
+		if Input.is_action_just_pressed("pular") and is_on_floor():
+			velocity.y = jump_velocity
 
-	rotate_y(-mouse_x * sensiblidade_mouse)
-	pitch -= mouse_y * sensiblidade_mouse
-	pitch = clampf(pitch, deg_to_rad(-45), deg_to_rad(45))
-	camera.rotation.x = pitch
-	
-	mouse_x = 0
-	mouse_y = 0
-	
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var input_dir := Input.get_vector("mover_direita", "mover_esquerda", "mover_tras", "mover_frente")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if direction:
-		velocity.x = direction.x * speed
-		velocity.z = direction.z * speed
-	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
-		velocity.z = move_toward(velocity.z, 0, speed)
+		rotate_y(-mouse_x * sensiblidade_mouse)
+		pitch -= mouse_y * sensiblidade_mouse
+		pitch = clampf(pitch, deg_to_rad(-45), deg_to_rad(45))
+		camera.rotation.x = pitch
 		
-	if velocity == Vector3.ZERO:
-		idle = true
-	else:
-		idle = false
+		mouse_x = 0
+		mouse_y = 0
 		
-	if Input.is_action_just_pressed("atacar") and not em_cooldown:
-		ataque()
+		# Get the input direction and handle the movement/deceleration.
+		# As good practice, you should replace UI actions with custom gameplay actions.
+		var input_dir := Input.get_vector("mover_direita", "mover_esquerda", "mover_tras", "mover_frente")
+		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		if direction:
+			velocity.x = direction.x * speed
+			velocity.z = direction.z * speed 
+		else:
+			velocity.x = move_toward(velocity.x, 0, speed)
+			velocity.z = move_toward(velocity.z, 0, speed)
+			
+		if velocity == Vector3.ZERO:
+			idle = true
+		else:
+			idle = false
+			
+		if Input.is_action_just_pressed("atacar") and not em_cooldown:
+			ataque()
 
-	if Input.is_action_just_pressed("dropar"):
-		dropar_arma()
-		
-	move_and_slide()
-
+		if Input.is_action_just_pressed("dropar"):
+			dropar_arma()
+			
+		move_and_slide()
+		var ultima_colisao := get_last_slide_collision()
+		if ultima_colisao:
+			var objeto := ultima_colisao.get_collider()
+			if objeto is CollisionObject3D and objeto.get_collision_layer_value(layer_projetil_inimigo):
+				morrer()
+	
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -98,14 +108,14 @@ func ataque() -> void:
 	if arma_equipada == null:
 		return
 	
-	var frente := global_transform.basis.z.normalized()
+	var frente := -camera.global_transform.basis.z.normalized()
 	match tipo_arma_equipada:
 		tipo_arma.ARCO:
 			var flecha := load("res://scenes/armas/flecha.tscn")
 			var inst_flecha = flecha.instantiate()
 			get_tree().current_scene.add_child(inst_flecha)
 			
-			inst_flecha.global_position = global_position + frente * 1.1 + Vector3.UP * 1.5
+			inst_flecha.global_position = camera.global_position + frente * 1.1 
 			inst_flecha.look_at(inst_flecha.global_position + frente, Vector3.UP)
 			inst_flecha.linear_velocity = frente * 30
 			
@@ -121,7 +131,7 @@ func ataque() -> void:
 			var inst_fireball = fireball.instantiate()
 			get_tree().current_scene.add_child(inst_fireball)
 			
-			inst_fireball.global_position = global_position + frente * 1.1 + Vector3.UP * 1.5
+			inst_fireball.global_position = camera.global_position + frente * 1.1
 			
 			inst_fireball.look_at(inst_fireball.global_position + frente, Vector3.UP)
 			inst_fireball.linear_velocity = frente * 5
@@ -152,7 +162,7 @@ func dropar_arma() -> void:
 	
 	get_tree().current_scene.add_child(arma)
 	
-	arma.global_position = global_position + (global_transform.basis.z.normalized()) * 2 + Vector3.UP * 2
+	arma.global_position = camera.global_position + (global_transform.basis.z.normalized()) * 1.5
 	
 	arma.linear_velocity = velocity + (global_transform.basis.z.normalized()) * 5
 	
@@ -175,3 +185,9 @@ func reseta_cooldown():
 func _on_hitbox_espada_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Inimigos"):
 		print ("Acertou")
+		body.morrer()
+
+func morrer():
+	MecanicaSlowTime.set_jogador_parado(false)
+	morto = true
+	jogador_abatido.emit()

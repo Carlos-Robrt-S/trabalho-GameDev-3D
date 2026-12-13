@@ -2,9 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://cdguxjrln0bcp" path="res://assets/inimigos/Skeleton_Rogue.glb" id="1_adsyq"]
 [ext_resource type="Script" uid="uid://ggo6e8agrwij" path="res://scripts/inimigo.gd" id="1_jc2kt"]
-[ext_resource type="PackedScene" uid="uid://bdvhklc81iytd" path="res://scenes/flecha.tscn" id="2_4v6kx"]
+[ext_resource type="PackedScene" uid="uid://bdvhklc81iytd" path="res://scenes/inimigos/flecha.tscn" id="2_4v6kx"]
 [ext_resource type="PackedScene" uid="uid://dq16al48jcns3" path="res://assets/armas/inimigos/Skeleton_Crossbow.gltf" id="2_jc2kt"]
 [ext_resource type="AnimationLibrary" uid="uid://ssx7643fj3fe" path="res://assets/animacao/Rig_Medium_CombatRanged.glb" id="3_4v6kx"]
+[ext_resource type="PackedScene" uid="uid://cay3tj5xo87dc" path="res://scenes/inimigos/quebra_inimigo.tscn" id="3_rmr57"]
 [ext_resource type="AnimationLibrary" uid="uid://boxxmnrsosby3" path="res://assets/animacao/Rig_Medium_General.glb" id="4_rmr57"]
 [ext_resource type="AnimationLibrary" uid="uid://bdh6bbo4h8nfw" path="res://assets/animacao/Rig_Medium_MovementAdvanced.glb" id="5_0dgd2"]
 [ext_resource type="AnimationLibrary" uid="uid://bs5vk5cybbjty" path="res://assets/animacao/Rig_Medium_MovementBasic.glb" id="6_xc72h"]
@@ -13,17 +14,17 @@
 radius = 0.44580078
 height = 2.2500978
 
-[node name="inimigo" type="CharacterBody3D" unique_id=1766493079]
+[node name="inimigo" type="CharacterBody3D" unique_id=1766493079 groups=["Inimigos"]]
 collision_layer = 4
 collision_mask = 11
 script = ExtResource("1_jc2kt")
-distancia_ataque = 7.0
 cena_projetil = ExtResource("2_4v6kx")
+quebra_inimigo = ExtResource("3_rmr57")
 
 [node name="Skeleton_Rogue" parent="." unique_id=1818714637 groups=["Inimigos"] instance=ExtResource("1_adsyq")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Skeleton_Rogue/Rig_Medium" parent_id_path=PackedInt32Array(1818714637, 935423177) index="0" unique_id=2003706647]
+[node name="Skeleton3D" parent="Skeleton_Rogue/Rig_Medium" parent_id_path=PackedInt32Array(1818714637, 1749063553) index="0" unique_id=2079656739]
 bones/1/position = Vector3(0, 0.39206383, 0)
 bones/1/rotation = Quaternion(-1.11122625e-10, 0.043157753, 2.5724098e-09, 0.9990683)
 bones/2/position = Vector3(-0.17094508, 0.11358732, 1.557549e-08)
@@ -56,10 +57,10 @@ bones/20/rotation = Quaternion(0.19560215, 6.2622235e-08, -1.3223872e-07, 0.9806
 bones/21/rotation = Quaternion(-0.517564, -0.2094967, 0.043654874, 0.82845217)
 bones/22/rotation = Quaternion(0.00011178441, 0.92025787, -0.39131266, -2.5241658e-05)
 
-[node name="head" parent="Skeleton_Rogue/Rig_Medium/Skeleton3D" index="0" unique_id=248215180]
+[node name="head" parent="Skeleton_Rogue/Rig_Medium/Skeleton3D" index="0" unique_id=1019723299]
 transform = Transform3D(0.9997204, -1.4014349e-09, 0.023646597, 1.3934147e-09, 0.99999994, 3.5568634e-10, -0.023646597, -3.226374e-10, 0.9997204, -4.3038546e-09, 1.2278259, 1.5739471e-15)
 
-[node name="chest" parent="Skeleton_Rogue/Rig_Medium/Skeleton3D" index="1" unique_id=449873335]
+[node name="chest" parent="Skeleton_Rogue/Rig_Medium/Skeleton3D" index="1" unique_id=1032059155]
 transform = Transform3D(0.9962748, -5.1496167e-09, 0.08623532, 5.1304343e-09, 0.99999994, 4.4407705e-10, -0.08623532, 1.8800718e-15, 0.9962748, -2.9196552e-09, 0.9590293, 1.0685902e-15)
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Skeleton_Rogue/Rig_Medium/Skeleton3D" index="10" unique_id=39758597]

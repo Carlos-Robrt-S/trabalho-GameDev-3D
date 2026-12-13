@@ -7,5 +7,6 @@ func _ready() -> void:
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("Inimigos"):
 		print ("Acertou")
+		body.morrer()
 	
 	queue_free()

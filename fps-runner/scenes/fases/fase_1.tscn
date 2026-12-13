@@ -5,6 +5,7 @@
 [ext_resource type="ArrayMesh" uid="uid://d4mh5nbv8xxu" path="res://resources/malhas/wall_doorway_porta.res" id="2_idxku"]
 [ext_resource type="PackedScene" uid="uid://qpmr4n736g6w" path="res://scenes/tocha.tscn" id="3_kobb1"]
 [ext_resource type="PackedScene" uid="uid://eul0op3b3mnf" path="res://scenes/player/jogador.tscn" id="4_ibtu5"]
+[ext_resource type="PackedScene" uid="uid://d0pikcbde6ykb" path="res://scenes/inimigos/inimigo.tscn" id="5_orr5c"]
 [ext_resource type="PackedScene" uid="uid://bx1cq8o8ljnc3" path="res://scenes/armas/cajado.tscn" id="6_em70o"]
 [ext_resource type="PackedScene" uid="uid://dkleg2nlmchfa" path="res://scenes/armas/arco.tscn" id="6_nhae2"]
 [ext_resource type="PackedScene" uid="uid://canxvoh7btils" path="res://scenes/armas/espada.tscn" id="7_nhae2"]
