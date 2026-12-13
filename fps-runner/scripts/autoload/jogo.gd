@@ -16,8 +16,10 @@ var fase_atual: int = 0
 var inimigos_restantes: int = 0
 var mortes: int = 0
 var jogador_vivo: bool = true
+var trocando_cena: bool = false   # true enquanto a cena atual está sendo descarregada
 
 func _trocar_cena(caminho: String) -> void:
+	trocando_cena = true
 	Engine.time_scale = 1.0       #o tempo volta ao normal fora das fases
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -43,6 +45,7 @@ func voltar_menu() -> void:
 	
 #a fase chama no _ready, depois de contar os esqueletos do grupo "inimigos"
 func preparar_fase(qtd_inimigos: int) -> void:
+	trocando_cena = false
 	inimigos_restantes = qtd_inimigos
 	jogador_vivo = true
 	inimigos_alterados.emit(inimigos_restantes)

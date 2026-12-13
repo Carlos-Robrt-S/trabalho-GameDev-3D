@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://eul0op3b3mnf" path="res://scenes/player/jogador.tscn" id="4_igbey"]
 [ext_resource type="PackedScene" uid="uid://dkleg2nlmchfa" path="res://scenes/armas/arco.tscn" id="5_f63de"]
 [ext_resource type="PackedScene" uid="uid://bx1cq8o8ljnc3" path="res://scenes/armas/cajado.tscn" id="6_l0nup"]
+[ext_resource type="PackedScene" uid="uid://d0pikcbde6ykb" path="res://scenes/inimigos/inimigo.tscn" id="6_px1cc"]
 [ext_resource type="PackedScene" uid="uid://canxvoh7btils" path="res://scenes/armas/espada.tscn" id="7_oafka"]
 [ext_resource type="PackedScene" uid="uid://des8mas31yn13" path="res://scenes/ui/hud.tscn" id="8_paqpm"]
 [ext_resource type="PackedScene" uid="uid://xokfd0wb6mf6" path="res://scenes/ui/tela_morte.tscn" id="9_tvgti"]
@@ -137,6 +138,18 @@ shape = SubResource("BoxShape3D_mjs1w")
 
 [node name="Jogador" parent="." unique_id=2086005447 instance=ExtResource("4_igbey")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0.44, 2)
+
+[node name="inimigo" parent="." unique_id=1766493079 instance=ExtResource("6_px1cc")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.479664, 0, -20.4455)
+
+[node name="inimigo2" parent="." unique_id=1694824836 instance=ExtResource("6_px1cc")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.804035, 0, -20.4455)
+
+[node name="inimigo3" parent="." unique_id=985976187 instance=ExtResource("6_px1cc")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.804035, 0, -5.897728)
+
+[node name="inimigo4" parent="." unique_id=1322152724 instance=ExtResource("6_px1cc")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.573975, 0, -5.0163136)
 
 [node name="Arco" parent="." unique_id=147277658 instance=ExtResource("5_f63de")]
 transform = Transform3D(0.9981844, 0.019875586, -0.056858815, -0.017012626, 0.9985843, 0.050400995, 0.057780072, -0.049342167, 0.9971094, 2.1711757, 3.1343665, -1.9301007)

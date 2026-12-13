@@ -11,15 +11,40 @@ func _ready() -> void:
 	saida.monitoring = false
 	saida.body_entered.connect(_on_saida_body_entered)
 	Jogo.fase_concluida.connect(_abrir_saida)
-	Jogo.preparar_fase(_contar_inimigos())
+	_ligar_jogador()
+	var inimigos := _buscar_inimigos()
+	for inimigo in inimigos:
+		# quando o esqueleto some da cena (morreu), avisa o Jogo
+		inimigo.tree_exiting.connect(_ao_inimigo_sair)
+	Jogo.preparar_fase(inimigos.size())
 	if musica:
 		Musica.tocar(musica)
 
 
-# Conta os esqueletos pelo grupo (aceita "inimigos" ou "Inimigos")
-func _contar_inimigos() -> int:
-	var tree := get_tree()
-	return maxi(tree.get_nodes_in_group("inimigos").size(), tree.get_nodes_in_group("Inimigos").size())
+# Lista os esqueletos da fase. No inimigo.tscn tanto a raiz quanto o modelo
+# (Skeleton_Rogue) estão no grupo "Inimigos", então só conta quem tem morrer().
+func _buscar_inimigos() -> Array[Node]:
+	var lista: Array[Node] = []
+	for grupo in ["Inimigos", "inimigos"]:
+		for no in get_tree().get_nodes_in_group(grupo):
+			if no.has_method("morrer") and not lista.has(no):
+				lista.append(no)
+	return lista
+
+
+func _ao_inimigo_sair() -> void:
+	# Na troca de cena todos os nós saem da árvore; isso não é morte
+	if Jogo.trocando_cena:
+		return
+	Jogo.inimigo_abatido()
+
+
+# O jogador do Carlos tem o próprio sinal "jogador_abatido";
+# ligamos ele ao Jogo para a tela de morte aparecer.
+func _ligar_jogador() -> void:
+	var jogador := get_tree().get_first_node_in_group("Jogador")
+	if jogador and jogador.has_signal("jogador_abatido"):
+		jogador.jogador_abatido.connect(Jogo.jogador_abatido)
 
 
 # Último esqueleto morreu: a porta desce e a saída passa a funcionar

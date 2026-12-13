@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://eul0op3b3mnf" path="res://scenes/player/jogador.tscn" id="4_vqbhx"]
 [ext_resource type="PackedScene" uid="uid://dkleg2nlmchfa" path="res://scenes/armas/arco.tscn" id="5_577n4"]
 [ext_resource type="PackedScene" uid="uid://bx1cq8o8ljnc3" path="res://scenes/armas/cajado.tscn" id="6_rofq8"]
+[ext_resource type="PackedScene" uid="uid://d0pikcbde6ykb" path="res://scenes/inimigos/inimigo.tscn" id="7_vew7i"]
 [ext_resource type="PackedScene" uid="uid://canxvoh7btils" path="res://scenes/armas/espada.tscn" id="7_wwpky"]
 [ext_resource type="PackedScene" uid="uid://des8mas31yn13" path="res://scenes/ui/hud.tscn" id="8_6t31d"]
 [ext_resource type="PackedScene" uid="uid://xokfd0wb6mf6" path="res://scenes/ui/tela_morte.tscn" id="9_c317x"]
@@ -158,6 +159,15 @@ shape = SubResource("BoxShape3D_mjs1w")
 
 [node name="Jogador" parent="." unique_id=2086005447 instance=ExtResource("4_vqbhx")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 0.44, 6)
+
+[node name="inimigo" parent="." unique_id=1766493079 instance=ExtResource("7_vew7i")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -16.818157)
+
+[node name="inimigo2" parent="." unique_id=1804220670 instance=ExtResource("7_vew7i")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.5420685, 0, -9.97757)
+
+[node name="inimigo3" parent="." unique_id=575110649 instance=ExtResource("7_vew7i")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13.611468, 0, -9.97757)
 
 [node name="Cajado" parent="." unique_id=269803501 instance=ExtResource("6_rofq8")]
 transform = Transform3D(0.8579528, -0.51372856, 0, 0.51372856, 0.8579528, 0, 0, 0, 1, -5.658823, 2.680925, -13.877692)

@@ -134,7 +134,7 @@ transform = Transform3D(0.9981844, 0.019875586, -0.056858815, -0.017012626, 0.99
 transform = Transform3D(0.8579528, -0.51372856, 0, 0.51372856, 0.8579528, 0, 0, 0, 1, -6.719864, 1.5334774, 2.1671224)
 
 [node name="Espada" parent="." unique_id=1071635371 instance=ExtResource("7_nhae2")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, -2, 1, -5)
+transform = Transform3D(0.99999994, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, -4.2540474, 1, -5)
 
 [node name="Entrada" type="AnimatableBody3D" parent="." unique_id=556025129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.974074, 0, -6)
@@ -154,3 +154,9 @@ shape = SubResource("BoxShape3D_mjs1w")
 [node name="MenuPausa" parent="." unique_id=691390626 instance=ExtResource("pausa_c")]
 
 [node name="Transicao" parent="." unique_id=1082003029 instance=ExtResource("11_smrvc")]
+
+[node name="inimigo" parent="." unique_id=1766493079 instance=ExtResource("5_orr5c")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.0037373304, 0.48972893, -10.082521)
+
+[node name="inimigo3" parent="." unique_id=1655583394 instance=ExtResource("5_orr5c")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.0028887, 0.40603065, -5.3539014)
