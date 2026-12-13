@@ -25,6 +25,13 @@ func aplica_equipar() -> void:
 	if pai:
 		pai.remove_child(self)
 
+func diminui_durabilidade() -> bool:
+	durabilidade -= 1
+	if durabilidade == 0:
+		queue_free()
+		return true
+		
+	return false
 
 func _on_body_entered(body: Node):
 	if body.is_in_group("Jogador") and body.has_method("equipar_arma") and not body.armado:
