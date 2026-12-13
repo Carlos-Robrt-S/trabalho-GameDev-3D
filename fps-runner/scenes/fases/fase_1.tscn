@@ -7,8 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://bx1cq8o8ljnc3" path="res://scenes/armas/cajado.tscn" id="6_em70o"]
 [ext_resource type="PackedScene" uid="uid://dkleg2nlmchfa" path="res://scenes/armas/arco.tscn" id="6_nhae2"]
 [ext_resource type="PackedScene" uid="uid://canxvoh7btils" path="res://scenes/armas/espada.tscn" id="7_nhae2"]
-[ext_resource type="PackedScene" uid="uid://hlgjjcivg5u" path="res://scenes/test/player_test.tscn" id="3_idxku"]
 [ext_resource type="PackedScene" uid="uid://d0pikcbde6ykb" path="res://scenes/inimigo.tscn" id="5_orr5c"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud_c"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tela_morte.tscn" id="morte_c"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_pausa.tscn" id="pausa_c"]
 
 [sub_resource type="Environment" id="Environment_avkt0"]
 background_mode = 1
@@ -146,3 +148,9 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254,
 
 [node name="inimigo" parent="." unique_id=1766493079 instance=ExtResource("5_orr5c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.176606, 3.1936278, -5.616768)
+
+[node name="HUD" parent="." instance=ExtResource("hud_c")]
+
+[node name="TelaMorte" parent="." instance=ExtResource("morte_c")]
+
+[node name="MenuPausa" parent="." instance=ExtResource("pausa_c")]

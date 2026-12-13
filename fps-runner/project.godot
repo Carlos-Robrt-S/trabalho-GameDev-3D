@@ -11,13 +11,15 @@ config_version=5
 [application]
 
 config/name="FPS-Runner"
-run/main_scene="uid://b4vfhmw6e6ffb"
+run/main_scene="res://scenes/telas/menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Jogo="*uid://c48de067vq3bn"
+Musica="*res://scripts/autoload/musica.gd"
+Config="*res://scripts/autoload/config.gd"
 MecanicaSlowTime="*uid://cc05ykyf3y8vr"
 
 [display]
@@ -100,3 +102,7 @@ dropar={
 
 rendering_device/driver.windows="d3d12"
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)
+
+[gui]
+
+theme/custom="res://resources/tema_cripta.tres"

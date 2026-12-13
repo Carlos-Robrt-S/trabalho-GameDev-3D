@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://tatmpkrblc5d"]
+
+[ext_resource type="Script" uid="uid://bbmeyqcph5k4h" path="res://scripts/ui/creditos.gd" id="1"]
+
+[node name="Creditos" type="Control" unique_id=96486566]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=2133474530]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.03, 0.025, 1)
+
+[node name="Voltar" type="Button" parent="." unique_id=968632056]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -90.0
+offset_right = 140.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Voltar"
+
+[node name="Rolagem" type="ScrollContainer" parent="." unique_id=1848795121]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 40.0
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Lista" type="VBoxContainer" parent="Rolagem" unique_id=2084077345]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Rolagem/Lista" unique_id=112053608]
+layout_mode = 2
+theme_type_variation = &"Titulo"
+text = "CRÉDITOS"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="Rolagem/Lista" unique_id=2080771716]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="Rolagem/Lista" unique_id=60522965]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78431374, 0.6627451, 0.39215687, 1)
+theme_override_font_sizes/font_size = 26
+text = "Equipe"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="Rolagem/Lista" unique_id=638509137]
+layout_mode = 2
+text = "Carlos - jogador, armas e mecânica de tempo"
+horizontal_alignment = 1
+
+[node name="Label12" type="Label" parent="Rolagem/Lista" unique_id=1866975740]
+layout_mode = 2
+text = "Manuela Grimaldi - inimigos e projéteis"
+horizontal_alignment = 1
+
+[node name="Label13" type="Label" parent="Rolagem/Lista" unique_id=391195133]
+layout_mode = 2
+text = "João Victor - salas, navmesh, interface, áudio e build"
+horizontal_alignment = 1
+
+[node name="Control2" type="Control" parent="Rolagem/Lista" unique_id=1588951793]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="Label4" type="Label" parent="Rolagem/Lista" unique_id=1832397413]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78431374, 0.6627451, 0.39215687, 1)
+theme_override_font_sizes/font_size = 26
+text = "Modelos 3D (Kay Lousberg, CC0)"
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="Rolagem/Lista" unique_id=54350313]
+layout_mode = 2
+text = "KayKit Dungeon Pack · KayKit Skeletons"
+horizontal_alignment = 1
+
+[node name="Label14" type="Label" parent="Rolagem/Lista" unique_id=909039314]
+layout_mode = 2
+text = "KayKit Adventurers · KayKit Character Animations"
+horizontal_alignment = 1
+
+[node name="Control3" type="Control" parent="Rolagem/Lista" unique_id=2130169643]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="Label6" type="Label" parent="Rolagem/Lista" unique_id=339954331]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78431374, 0.6627451, 0.39215687, 1)
+theme_override_font_sizes/font_size = 26
+text = "Áudio (Kenney, CC0)"
+horizontal_alignment = 1
+
+[node name="Label7" type="Label" parent="Rolagem/Lista" unique_id=99593506]
+layout_mode = 2
+text = "RPG Audio · Impact Sounds · Interface Sounds"
+horizontal_alignment = 1
+
+[node name="Control4" type="Control" parent="Rolagem/Lista" unique_id=1888602256]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="Label8" type="Label" parent="Rolagem/Lista" unique_id=1936904773]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78431374, 0.6627451, 0.39215687, 1)
+theme_override_font_sizes/font_size = 26
+text = "Fontes (SIL OFL 1.1)"
+horizontal_alignment = 1
+
+[node name="Label9" type="Label" parent="Rolagem/Lista" unique_id=1665190260]
+layout_mode = 2
+text = "Cinzel - The Cinzel Project Authors"
+horizontal_alignment = 1
+
+[node name="Label15" type="Label" parent="Rolagem/Lista" unique_id=1857284092]
+layout_mode = 2
+text = "IM FELL English - Igino Marini"
+horizontal_alignment = 1
+
+[node name="Control5" type="Control" parent="Rolagem/Lista" unique_id=191179544]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="Label10" type="Label" parent="Rolagem/Lista" unique_id=628545063]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78431374, 0.6627451, 0.39215687, 1)
+theme_override_font_sizes/font_size = 26
+text = "Ferramentas"
+horizontal_alignment = 1
+
+[node name="Label11" type="Label" parent="Rolagem/Lista" unique_id=1276169325]
+layout_mode = 2
+text = "Godot Engine 4.7 (MIT)"
+horizontal_alignment = 1
+
+[node name="Label16" type="Label" parent="Rolagem/Lista" unique_id=1471941654]
+layout_mode = 2
+text = "Inspirado na mecânica de tempo de SUPERHOT."
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Voltar" to="." method="_on_voltar_pressed"]
