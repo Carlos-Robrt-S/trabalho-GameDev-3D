@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://cdguxjrln0bcp" path="res://assets/inimigos/Skeleton_Rogue.glb" id="1_adsyq"]
 [ext_resource type="Script" uid="uid://ggo6e8agrwij" path="res://scripts/inimigo.gd" id="1_jc2kt"]
-[ext_resource type="PackedScene" uid="uid://bdvhklc81iytd" path="res://scenes/flecha.tscn" id="2_4v6kx"]
+[ext_resource type="PackedScene" uid="uid://bdvhklc81iytd" path="res://scenes/inimigos/flecha.tscn" id="2_4v6kx"]
 [ext_resource type="PackedScene" uid="uid://dq16al48jcns3" path="res://assets/armas/inimigos/Skeleton_Crossbow.gltf" id="2_jc2kt"]
 [ext_resource type="AnimationLibrary" uid="uid://ssx7643fj3fe" path="res://assets/animacao/Rig_Medium_CombatRanged.glb" id="3_4v6kx"]
-[ext_resource type="PackedScene" uid="uid://cay3tj5xo87dc" path="res://scenes/quebra_inimigo.tscn" id="3_rmr57"]
+[ext_resource type="PackedScene" uid="uid://cay3tj5xo87dc" path="res://scenes/inimigos/quebra_inimigo.tscn" id="3_rmr57"]
 [ext_resource type="AnimationLibrary" uid="uid://boxxmnrsosby3" path="res://assets/animacao/Rig_Medium_General.glb" id="4_rmr57"]
 [ext_resource type="AnimationLibrary" uid="uid://bdh6bbo4h8nfw" path="res://assets/animacao/Rig_Medium_MovementAdvanced.glb" id="5_0dgd2"]
 [ext_resource type="AnimationLibrary" uid="uid://bs5vk5cybbjty" path="res://assets/animacao/Rig_Medium_MovementBasic.glb" id="6_xc72h"]
