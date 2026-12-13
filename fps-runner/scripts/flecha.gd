@@ -11,10 +11,10 @@ func _physics_process(delta: float) -> void:
 	position -= transform.basis.z * velocidade * delta
 
 func _ao_bater_em_corpo(body: Node3D) -> void:
-	if body.is_in_group("inimigos"):
+	if body.is_in_group("Inimigos"):
 		return
 
-	if body.is_in_group("jogador"):
+	if body.is_in_group("Jogador"):
 		if body.has_method("morrer"):
 			body.morrer()
 		elif body.has_method("receber_dano"):

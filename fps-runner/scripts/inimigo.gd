@@ -13,6 +13,8 @@ var estado_atual: Estado = Estado.PARADO
 @export var distancia_ataque: float = 10.0
 @export var cena_projetil: PackedScene 
 @export var atraso_disparo: float = 0.25
+@export var quebra_inimigo: PackedScene
+@export var quantidade_pedacos: int = 15
 
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
@@ -27,7 +29,7 @@ func _ready() -> void:
 	timer_tiro.timeout.connect(_ao_timer_tiro_timeout)
 	
 	# procura o jogador na cena
-	jogador = get_tree().get_first_node_in_group("jogador")
+	jogador = get_tree().get_first_node_in_group("Jogador")
 	tocar_animacao("Rig_Medium_General/Idle_A")
 
 func _physics_process(delta: float) -> void:
@@ -37,7 +39,7 @@ func _physics_process(delta: float) -> void:
 
 	# se ainda não achou o jogador -> tenta dnv
 	if not is_instance_valid(jogador):
-		jogador = get_tree().get_first_node_in_group("jogador")
+		jogador = get_tree().get_first_node_in_group("Jogador")
 		move_and_slide()
 		return
 
@@ -108,18 +110,16 @@ func olhar_para(alvo: Vector3) -> void:
 func _ao_timer_tiro_timeout() -> void:
 	if estado_atual != Estado.ATIRANDO or not is_instance_valid(jogador):
 		return
-
-	tocar_animacao("Rig_Medium_CombatRanged/Ranged_1H_Shoot")
 	
+	tocar_animacao("Rig_Medium_CombatRanged/Ranged_1H_Shoot")
 	await get_tree().create_timer(atraso_disparo, false).timeout
 	
-	# Confere se o inimigo ainda está vivo e atirando antes de soltar a flecha
-	if is_instance_valid(self) and estado_atual == Estado.ATIRANDO and is_instance_valid(jogador):
+	if is_instance_valid(self) and is_instance_valid(jogador):
 		disparar_projetil()
 
 func disparar_projetil() -> void:
 	if cena_projetil == null:
-		print("Inimigo atirou! (Falta arrastar a cena_projetil no Inspetor)")
+		print("Inimigo atirou! (Falta a no Inspetor)")
 		return
 
 	var projetil = cena_projetil.instantiate()
@@ -137,5 +137,30 @@ func tocar_animacao(nome: String) -> void:
 
 # função p o tiro do Carlos chamar quando acertar o inimigo
 func morrer() -> void:
-	# instanciar os pedaços voando no Bloco 3 (a fazer)
+	if quebra_inimigo != null:
+		for i in range(quantidade_pedacos):
+			var pedaco: RigidBody3D = quebra_inimigo.instantiate()
+			get_tree().current_scene.add_child(pedaco)
+			
+			# espalha os pedaços ao longo da altura do corpo do esqueleto (dos pés à cabeça)
+			var offset := Vector3(
+				randf_range(-0.35, 0.35),
+				randf_range(0.2, 1.7),
+				randf_range(-0.35, 0.35)
+			)
+			pedaco.global_position = global_position + offset
+			
+			# impulso aleatório para fora e para cima para estilhaçar
+			var impulso := Vector3(
+				randf_range(-4.5, 4.5),
+				randf_range(2.5, 6.5),
+				randf_range(-4.5, 4.5)
+			)
+			pedaco.apply_central_impulse(impulso)
+			pedaco.angular_velocity = Vector3(
+				randf_range(-10.0, 10.0),
+				randf_range(-10.0, 10.0),
+				randf_range(-10.0, 10.0)
+			)
+
 	queue_free()
