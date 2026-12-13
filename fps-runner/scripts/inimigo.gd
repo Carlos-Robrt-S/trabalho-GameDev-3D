@@ -84,22 +84,22 @@ func _physics_process(delta: float) -> void:
 func mudar_estado(novo_estado: Estado) -> void:
 	if estado_atual == novo_estado:
 		return
-
+	
 	estado_atual = novo_estado
-
+	
 	match estado_atual:
 		Estado.PARADO:
 			timer_tiro.stop()
 			tocar_animacao("Rig_Medium_General/Idle_A")
-
+		
 		Estado.PERSEGUINDO:
 			timer_tiro.stop()
 			tocar_animacao("Rig_Medium_MovementBasic/Walking_A") # Ou Running_B
-
+		
 		Estado.ATIRANDO:
-			tocar_animacao("Rig_Medium_CombatRanged/Ranged_1H_Aiming")
 			if timer_tiro.is_stopped():
 				timer_tiro.start()
+				_ao_timer_tiro_timeout()
 
 func olhar_para(alvo: Vector3) -> void:
 	var alvo_plano := Vector3(alvo.x, global_position.y, alvo.z)
@@ -111,10 +111,11 @@ func _ao_timer_tiro_timeout() -> void:
 	if estado_atual != Estado.ATIRANDO or not is_instance_valid(jogador):
 		return
 	
-	tocar_animacao("Rig_Medium_CombatRanged/Ranged_1H_Shoot")
+	anim_player.stop() # garante que a animação de tiro reinicie em todo disparo
+	anim_player.play("Rig_Medium_CombatRanged/Ranged_1H_Shoot", 0.1)
 	await get_tree().create_timer(atraso_disparo, false).timeout
 	
-	if is_instance_valid(self) and is_instance_valid(jogador):
+	if estado_atual == Estado.ATIRANDO and is_instance_valid(self) and is_instance_valid(jogador):
 		disparar_projetil()
 
 func disparar_projetil() -> void:
