@@ -8,6 +8,14 @@ bg_color = Color(0.1, 0.1, 0.12, 0.6)
 [sub_resource type="StyleBoxFlat" id="cheio_barra"]
 bg_color = Color(1, 0.54, 0.24, 0.9)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_avkt0"]
+bg_color = Color(0, 0, 0, 0.5882353)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78431374, 0.6627451, 0.39215687, 1)
+
 [node name="HUD" type="CanvasLayer" unique_id=496233391]
 script = ExtResource("1")
 
@@ -64,3 +72,53 @@ theme_override_styles/background = SubResource("fundo_barra")
 theme_override_styles/fill = SubResource("cheio_barra")
 value = 100.0
 show_percentage = false
+
+[node name="QuadroArma" type="Panel" parent="." unique_id=1622251777]
+custom_minimum_size = Vector2(140, 140)
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -164.0
+offset_top = -164.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_avkt0")
+
+[node name="Cooldown" type="ColorRect" parent="QuadroArma" unique_id=393699879]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.78431374, 0.6627451, 0.39215687, 0.23529412)
+
+[node name="NomeArma" type="Label" parent="QuadroArma" unique_id=1946475555]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 12.0
+offset_bottom = 35.0
+grow_horizontal = 2
+text = "Sem arma"
+horizontal_alignment = 1
+
+[node name="Municao" type="Label" parent="QuadroArma" unique_id=47172042]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -38.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"Titulo"
+theme_override_font_sizes/font_size = 40
+text = "-"
+horizontal_alignment = 1
