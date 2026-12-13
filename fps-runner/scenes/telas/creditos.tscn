@@ -116,7 +116,7 @@ horizontal_alignment = 1
 
 [node name="Label7" type="Label" parent="Rolagem/Lista" unique_id=99593506]
 layout_mode = 2
-text = "RPG Audio · Impact Sounds · Interface Sounds"
+text = "Crypt Audio Pack"
 horizontal_alignment = 1
 
 [node name="Control4" type="Control" parent="Rolagem/Lista" unique_id=1888602256]

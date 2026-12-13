@@ -12,9 +12,8 @@
 - KayKit Adventurers - https://kaylousberg.itch.io/kaykit-adventurers
 - KayKit Character Animations - https://opengameart.org/content/kaykit-character-animations
 
-## Áudio (Kenney, CC0)
-- RPG Audio, Impact Sounds, Interface Sounds - https://kenney.nl
-- Música: (nome, autor e link)
+## Áudio (johns__dev, CC0)
+- Crypt Audio Pack - https://johns-dev.itch.io/crypt-audio-pack
 
 ## Ferramentas
 - Godot Engine 4.7 (MIT) - https://godotengine.org

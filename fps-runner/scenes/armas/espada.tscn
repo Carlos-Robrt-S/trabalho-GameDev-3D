@@ -9,6 +9,7 @@ size = Vector3(0.41552734, 1.6329956, 0.09887695)
 [node name="Espada" type="RigidBody3D" unique_id=1071635371]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 collision_mask = 3
+continuous_cd = true
 script = ExtResource("1_yb44r")
 
 [node name="sword_1handed2" parent="." unique_id=685258496 instance=ExtResource("2_prnec")]

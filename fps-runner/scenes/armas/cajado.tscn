@@ -8,6 +8,7 @@ size = Vector3(0.25995255, 2.0827942, 0.2915039)
 
 [node name="Cajado" type="RigidBody3D" unique_id=269803501 groups=["Weapons"]]
 collision_mask = 3
+continuous_cd = true
 script = ExtResource("1_d5f86")
 
 [node name="staff2" parent="." unique_id=96477351 instance=ExtResource("2_yoyi5")]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://xokfd0wb6mf6"]
 
 [ext_resource type="Script" uid="uid://dwc4u7wg3f0ef" path="res://scripts/ui/tela_morte.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://devcvlcn1od6a" path="res://assets/audio/morte.ogg" id="2_8h7ih"]
 
 [node name="TelaMorte" type="CanvasLayer" unique_id=1727862703]
 process_mode = 3
@@ -53,6 +54,7 @@ layout_mode = 2
 text = "Menu"
 
 [node name="SomMorte" type="AudioStreamPlayer" parent="." unique_id=1895413503]
+stream = ExtResource("2_8h7ih")
 
 [connection signal="pressed" from="Caixa/Tentar" to="." method="_on_tentar_pressed"]
 [connection signal="pressed" from="Caixa/Menu" to="." method="_on_menu_pressed"]

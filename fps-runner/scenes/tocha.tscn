@@ -13,3 +13,8 @@ light_color = Color(1, 0.5411765, 0.23921569, 1)
 light_energy = 1.8
 shadow_enabled = true
 omni_range = 25.0
+
+[node name="SomFogo" type="AudioStreamPlayer3D" parent="." unique_id=598046804]
+volume_db = 20.0
+autoplay = true
+max_distance = 6.0

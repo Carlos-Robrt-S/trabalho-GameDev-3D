@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://mlvmhfbj3hgw" path="res://scripts/ui/menu.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://d4cc3tukxbii6" path="res://scenes/ui/painel_config.tscn" id="2"]
+[ext_resource type="AudioStream" uid="uid://dfulesoqmpyy3" path="res://assets/audio/musica_menu.ogg" id="2_lspj2"]
 [ext_resource type="Script" uid="uid://d0p8rkva8lfy0" path="res://scripts/ui/pivo_menu.gd" id="2_xj2so"]
 [ext_resource type="MeshLibrary" uid="uid://nd5ykt1h57jt" path="res://resources/cripta.meshlib" id="3_lspj2"]
 
@@ -33,6 +34,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+musica = ExtResource("2_lspj2")
 
 [node name="Cenario" type="SubViewportContainer" parent="." unique_id=1338500633]
 layout_mode = 1

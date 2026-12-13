@@ -3,10 +3,12 @@
 [ext_resource type="MeshLibrary" uid="uid://nd5ykt1h57jt" path="res://resources/cripta.meshlib" id="1_6c1n4"]
 [ext_resource type="Script" uid="uid://db5pbkbalettk" path="res://scripts/fase.gd" id="1_ibtu5"]
 [ext_resource type="ArrayMesh" uid="uid://d4mh5nbv8xxu" path="res://resources/malhas/wall_doorway_porta.res" id="2_idxku"]
+[ext_resource type="AudioStream" uid="uid://b2vp0rerthvv5" path="res://assets/audio/musica_salas.ogg" id="2_rlenb"]
 [ext_resource type="PackedScene" uid="uid://qpmr4n736g6w" path="res://scenes/tocha.tscn" id="3_kobb1"]
 [ext_resource type="PackedScene" uid="uid://eul0op3b3mnf" path="res://scenes/player/jogador.tscn" id="4_ibtu5"]
 [ext_resource type="PackedScene" uid="uid://d0pikcbde6ykb" path="res://scenes/inimigos/inimigo.tscn" id="5_orr5c"]
 [ext_resource type="PackedScene" uid="uid://bx1cq8o8ljnc3" path="res://scenes/armas/cajado.tscn" id="6_em70o"]
+[ext_resource type="AudioStream" uid="uid://6po5remxl4ht" path="res://assets/audio/musica_sala_final.ogg" id="6_j1sph"]
 [ext_resource type="PackedScene" uid="uid://dkleg2nlmchfa" path="res://scenes/armas/arco.tscn" id="6_nhae2"]
 [ext_resource type="PackedScene" uid="uid://canxvoh7btils" path="res://scenes/armas/espada.tscn" id="7_nhae2"]
 [ext_resource type="PackedScene" uid="uid://deyewabg82xsk" path="res://scenes/ui/transicao.tscn" id="11_smrvc"]
@@ -43,6 +45,7 @@ size = Vector3(2, 2.75, 0.77)
 [node name="fase1" type="Node3D" unique_id=330050417]
 process_mode = 1
 script = ExtResource("1_ibtu5")
+musica = ExtResource("2_rlenb")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1570352088]
 environment = SubResource("Environment_avkt0")
@@ -123,6 +126,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1
 shape = SubResource("BoxShape3D_mjs1w")
 
 [node name="SomPorta" type="AudioStreamPlayer3D" parent="Saida" unique_id=966514091]
+stream = ExtResource("6_j1sph")
 
 [node name="Jogador" parent="." unique_id=2086005447 instance=ExtResource("4_ibtu5")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.084209, 0.44, -6)
@@ -134,7 +138,7 @@ transform = Transform3D(0.9981844, 0.019875586, -0.056858815, -0.017012626, 0.99
 transform = Transform3D(0.8579528, -0.51372856, 0, 0.51372856, 0.8579528, 0, 0, 0, 1, -6.719864, 1.5334774, 2.1671224)
 
 [node name="Espada" parent="." unique_id=1071635371 instance=ExtResource("7_nhae2")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, -4.2540474, 1, -5)
+transform = Transform3D(0.99999994, 0, 0, 0, -0.23683819, 0.9715491, 0, -0.9715491, -0.23683819, -4.2540474, 1, -5)
 
 [node name="Entrada" type="AnimatableBody3D" parent="." unique_id=556025129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.974074, 0, -6)
