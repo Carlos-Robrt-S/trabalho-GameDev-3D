@@ -35,6 +35,7 @@ size = Vector3(3, 3, 2)
 size = Vector3(2, 2.75, 0.77)
 
 [node name="fase1" type="Node3D" unique_id=330050417]
+process_mode = 1
 script = ExtResource("1_ibtu5")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1570352088]

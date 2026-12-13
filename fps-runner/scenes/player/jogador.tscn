@@ -69,7 +69,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_mlg5f"]
 resource_name = "ataque"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -104,7 +104,7 @@ _data = {
 [sub_resource type="BoxShape3D" id="BoxShape3D_ktxv1"]
 size = Vector3(0.24798584, 1.166565, 0.10668945)
 
-[node name="Jogador" type="CharacterBody3D" unique_id=2086005447 groups=["Jogador"]]
+[node name="Jogador" type="CharacterBody3D" unique_id=2086005447 groups=["Afetado por tempo", "Jogador"]]
 collision_layer = 2
 collision_mask = 21
 script = ExtResource("1_a0c1m")
@@ -112,56 +112,56 @@ script = ExtResource("1_a0c1m")
 [node name="Rogue_Hooded" parent="." unique_id=517114332 instance=ExtResource("1_aiuum")]
 
 [node name="Skeleton3D" parent="Rogue_Hooded/Rig_Medium" parent_id_path=PackedInt32Array(517114332, 255896578) index="0" unique_id=1180871180]
-bones/1/position = Vector3(0, 0.39158416, 0)
-bones/1/rotation = Quaternion(0.00032969876, 0.04315775, 1.4244983e-05, 0.99906826)
+bones/1/position = Vector3(0, 0.39201242, 0)
+bones/1/rotation = Quaternion(2.9765037e-05, 0.04315775, 1.2883744e-06, 0.9990683)
 bones/1/scale = Vector3(0.99999994, 1, 0.99999994)
 bones/2/position = Vector3(0.17094508, 0.1135872, 1.5994095e-08)
-bones/2/rotation = Quaternion(0.9922726, 0.05812493, 0.07046431, 0.08397259)
+bones/2/rotation = Quaternion(0.9923342, 0.058142208, 0.07043893, 0.08325083)
 bones/2/scale = Vector3(0.9999999, 0.9999997, 1.0000008)
-bones/3/rotation = Quaternion(0.26508382, 6.47399e-08, -1.8149395e-07, 0.96422535)
+bones/3/rotation = Quaternion(0.26342675, 6.274709e-08, -1.7518937e-07, 0.9646795)
 bones/3/scale = Vector3(1.0000004, 0.99999994, 1.0000001)
-bones/4/rotation = Quaternion(-0.53134215, -0.11431241, 0.04200527, 0.83835787)
+bones/4/rotation = Quaternion(-0.53043246, -0.11435939, 0.041852117, 0.8389349)
 bones/4/scale = Vector3(1.0000004, 1.0000007, 0.9999993)
-bones/5/rotation = Quaternion(1.2500367e-05, 0.9202558, -0.39131758, -2.7646033e-06)
+bones/5/rotation = Quaternion(1.42899535e-05, 0.9202586, -0.3913109, -3.1763584e-06)
 bones/5/scale = Vector3(1.0000001, 0.9999975, 1.0000027)
 bones/6/position = Vector3(-0.17094508, 0.11358732, 1.557549e-08)
-bones/6/rotation = Quaternion(0.99726653, -0.02950626, 0.031512074, 0.05996589)
+bones/6/rotation = Quaternion(0.99730927, -0.029468779, 0.03152524, 0.059262972)
 bones/6/scale = Vector3(0.9999999, 0.99999976, 1.0000008)
-bones/7/rotation = Quaternion(0.27614254, -6.735625e-08, 1.9540053e-07, 0.9611167)
+bones/7/rotation = Quaternion(0.2745075, -6.627564e-08, 1.9464228e-07, 0.961585)
 bones/7/scale = Vector3(0.99999994, 0.99999976, 0.99999994)
-bones/8/rotation = Quaternion(-0.5602065, 0.114499345, -0.00880786, 0.8203542)
+bones/8/rotation = Quaternion(-0.55931246, 0.11450966, -0.008669751, 0.82096404)
 bones/8/scale = Vector3(0.99999976, 1.0000006, 0.9999992)
 bones/9/rotation = Quaternion(-8.934892e-05, 0.9202217, -0.3913977, 2.0290998e-05)
 bones/9/scale = Vector3(1.0000002, 0.9999979, 1.0000024)
-bones/10/rotation = Quaternion(0.00060784025, 1.8470174e-09, 5.2613264e-05, 0.9999999)
+bones/10/rotation = Quaternion(0.00015830183, 1.0335959e-09, 1.3702253e-05, 1)
 bones/10/scale = Vector3(1.0000001, 1, 1.0000001)
-bones/11/rotation = Quaternion(0.0044716485, 6.5149446e-09, 0.0003870559, 0.99999)
+bones/11/rotation = Quaternion(0.0048695486, 5.8871095e-09, 0.00042149724, 0.9999881)
 bones/11/scale = Vector3(1, 0.9999999, 1)
-bones/12/rotation = Quaternion(-0.0045455587, -0.031341426, -0.00025024035, 0.99949837)
+bones/12/rotation = Quaternion(-0.0035782757, -0.03134156, -0.00019699027, 0.9995023)
 bones/12/scale = Vector3(0.99999994, 1, 1)
 bones/13/position = Vector3(0.21200737, 0.13413215, 8.216504e-08)
-bones/13/rotation = Quaternion(-0.53382164, -0.11628686, -0.7714499, 0.32615468)
+bones/13/rotation = Quaternion(-0.53369206, -0.11659266, -0.77163315, 0.32582423)
 bones/13/scale = Vector3(0.9999993, 0.99999905, 0.9999998)
-bones/14/rotation = Quaternion(6.4298513e-09, -6.682864e-08, -0.35930046, 0.93322194)
+bones/14/rotation = Quaternion(7.983544e-09, -6.50949e-08, -0.35885832, 0.93339205)
 bones/14/scale = Vector3(1.0000004, 0.9999998, 1)
 bones/15/rotation = Quaternion(1.514567e-08, -7.3584383e-09, 0.0266581, 0.99964464)
 bones/15/scale = Vector3(1.0000001, 1, 1)
-bones/16/rotation = Quaternion(-0.22201845, -0.3456753, 0.18426673, 0.89289546)
+bones/16/rotation = Quaternion(-0.2221105, -0.34578422, 0.18452634, 0.8927768)
 bones/16/scale = Vector3(0.99999976, 1.0000001, 1.0000004)
 bones/17/position = Vector3(5.138494e-10, 0.096125126, -0.057500005)
-bones/17/rotation = Quaternion(0.000120118566, 0.00012012913, -0.7066658, 0.7075475)
+bones/17/rotation = Quaternion(3.127647e-05, 3.1294607e-05, -0.706992, 0.70722157)
 bones/17/scale = Vector3(1, 1, 1)
 bones/18/position = Vector3(-0.21200736, 0.13413227, 8.62731e-08)
-bones/18/rotation = Quaternion(-0.560814, 0.04635074, 0.7366176, 0.37514493)
+bones/18/rotation = Quaternion(-0.56069714, 0.046653017, 0.7368141, 0.3748963)
 bones/18/scale = Vector3(0.9999992, 0.9999988, 0.9999998)
-bones/19/rotation = Quaternion(1.0120888e-08, 5.2784763e-08, 0.37711975, 0.9261645)
+bones/19/rotation = Quaternion(-4.4322026e-09, 3.8357197e-08, 0.37647486, 0.9264269)
 bones/19/scale = Vector3(1.0000004, 0.99999976, 1.0000001)
 bones/20/rotation = Quaternion(2.249753e-10, 6.8246844e-09, -0.026658092, 0.99964464)
 bones/20/scale = Vector3(0.99999994, 0.99999994, 1)
-bones/21/rotation = Quaternion(-0.21234027, 0.383897, -0.1398489, 0.88768077)
+bones/21/rotation = Quaternion(-0.21240117, 0.38403547, -0.14010507, 0.8875659)
 bones/21/scale = Vector3(0.9999995, 0.99999994, 1.0000005)
 bones/22/position = Vector3(-1.5415026e-08, 0.096125185, -0.057500005)
-bones/22/rotation = Quaternion(0.000120118566, -0.00012012913, 0.7066658, 0.7075475)
+bones/22/rotation = Quaternion(3.1275005e-05, -3.1296073e-05, 0.706992, 0.70722157)
 bones/22/scale = Vector3(1, 1.0000001, 1.0000001)
 
 [node name="RogueHooded_Head" parent="Rogue_Hooded/Rig_Medium/Skeleton3D" index="4" unique_id=258826512]

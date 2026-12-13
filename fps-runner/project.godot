@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Jogo="*uid://c48de067vq3bn"
+MecanicaSlowTime="*uid://cc05ykyf3y8vr"
 
 [display]
 
@@ -30,6 +31,7 @@ Weapons=""
 Jogador=""
 Projeteis=""
 Inimigos=""
+"Afetado por tempo"=""
 
 [input]
 

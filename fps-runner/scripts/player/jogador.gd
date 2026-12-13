@@ -31,6 +31,8 @@ func _init() -> void:
 	cooldown_ataque.timeout.connect(reseta_cooldown)
 
 func _physics_process(delta: float) -> void:
+	MecanicaSlowTime.set_jogador_parado(idle)
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -54,11 +56,14 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
-		idle = false
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		velocity.z = move_toward(velocity.z, 0, speed)
+		
+	if velocity == Vector3.ZERO:
 		idle = true
+	else:
+		idle = false
 		
 	if Input.is_action_just_pressed("atacar") and not em_cooldown:
 		ataque()
@@ -102,7 +107,7 @@ func ataque() -> void:
 			
 			inst_flecha.global_position = global_position + frente * 1.1 + Vector3.UP * 1.5
 			inst_flecha.look_at(inst_flecha.global_position + frente, Vector3.UP)
-			inst_flecha.linear_velocity = frente * 50
+			inst_flecha.linear_velocity = frente * 30
 			
 			if arma_equipada.diminui_durabilidade():
 				desequipa_arma()

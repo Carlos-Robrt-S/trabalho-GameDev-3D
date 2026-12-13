@@ -6,9 +6,10 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_ktxv1"]
 size = Vector3(0.11369324, 0.093048096, 1.2181396)
 
-[node name="Flecha" type="RigidBody3D" unique_id=430403916 groups=["Projeteis"]]
+[node name="Flecha" type="RigidBody3D" unique_id=430403916 groups=["Afetado por tempo", "Projeteis"]]
 collision_layer = 8
 collision_mask = 5
+gravity_scale = 0.5
 script = ExtResource("1_xtf33")
 
 [node name="arrow_bow2" parent="." unique_id=1360850649 instance=ExtResource("2_w520l")]
