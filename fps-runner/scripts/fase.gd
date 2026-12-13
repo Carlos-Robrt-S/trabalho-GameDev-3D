@@ -31,6 +31,36 @@ func _abrir_saida() -> void:
 	t.tween_property(porta, "position:y", porta.position.y - 4.0, 1.2)
 
 
+var saindo: bool = false
+
+
 func _on_saida_body_entered(body: Node3D) -> void:
+	if saindo:
+		return
 	if body.is_in_group("jogador") or body.is_in_group("Jogador"):
-		Jogo.proxima_fase()
+		saindo = true
+		_cena_da_porta(body)
+
+# Estilo Resident Evil: trava o controle, anda pra frente, escurece, troca
+func _cena_da_porta(jogador: Node3D) -> void:
+	jogador.set_physics_process(false)        # o jogador para de ler o teclado
+	Engine.time_scale = 1.0                   # sem câmera lenta na cena
+
+	# Direção: do jogador até o centro da saída, sem subir nem descer
+	var alvo: Vector3 = (saida.get_node("CollisionShape3D") as Node3D).global_position
+	var direcao: Vector3 = alvo - jogador.global_position
+	direcao.y = 0
+	direcao = direcao.normalized()
+	var destino: Vector3 = alvo + direcao * 2.0
+
+	var t := create_tween().set_ignore_time_scale(true)
+	t.tween_property(jogador, "global_position:x", destino.x, 1.6)
+	t.parallel().tween_property(jogador, "global_position:z", destino.z, 1.6)
+
+	var proxima := Jogo.fase_atual + 2
+	var texto := "Sala %d" % proxima
+	if proxima > Jogo.FASES.size():
+		texto = "A cripta está livre"
+	await get_tree().create_timer(0.6, true, false, true).timeout
+	await $Transicao.escurecer(texto)
+	Jogo.proxima_fase()

@@ -19,8 +19,8 @@ config/icon="res://icon.svg"
 
 Jogo="*uid://c48de067vq3bn"
 Musica="*res://scripts/autoload/musica.gd"
-Config="*res://scripts/autoload/config.gd"
 MecanicaSlowTime="*uid://cc05ykyf3y8vr"
+Config="*res://scripts/autoload/config.gd"
 
 [display]
 
@@ -34,6 +34,10 @@ Jogador=""
 Projeteis=""
 Inimigos=""
 "Afetado por tempo"=""
+
+[gui]
+
+theme/custom="res://resources/tema_cripta.tres"
 
 [input]
 
@@ -102,7 +106,3 @@ dropar={
 
 rendering_device/driver.windows="d3d12"
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)
-
-[gui]
-
-theme/custom="res://resources/tema_cripta.tres"
