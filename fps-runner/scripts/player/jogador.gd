@@ -81,9 +81,7 @@ func _physics_process(delta: float) -> void:
 		if ultima_colisao:
 			var objeto := ultima_colisao.get_collider()
 			if objeto is CollisionObject3D and objeto.get_collision_layer_value(layer_projetil_inimigo):
-				MecanicaSlowTime.set_jogador_parado(false)
-				morto = true
-				jogador_abatido.emit()
+				morrer()
 	
 
 func _input(event: InputEvent) -> void:
@@ -187,3 +185,8 @@ func reseta_cooldown():
 func _on_hitbox_espada_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Inimigos"):
 		print ("Acertou")
+		
+func morrer():
+	MecanicaSlowTime.set_jogador_parado(false)
+	morto = true
+	jogador_abatido.emit()
